@@ -1,6 +1,7 @@
 <?php
 
 use Admin\Admin;
+use Auth\Auth;
 
 session_start();
 
@@ -19,6 +20,18 @@ define('DB_OPTIONS', [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
 ]);
+
+// mail config
+define('MAIL_HOST', 'smtp.gmail.com');
+define('SMTP_AUTH', true);
+define('MAIL_USERNAME', 'onlinephp80@gmail.com');
+define('MAIL_PASSWORD', 'xcyy eyxq vzpf bxvd');
+define('MAIL_PORT', 587);
+define('SENDER_MAIL', 'onlinephp80@gmail.com');
+define('SENDER_NAME', 'سایت خبری پارسیان');
+
+
+
 
 date_default_timezone_set(DEFAULT_TIMEZONE);
 
