@@ -15,6 +15,7 @@ class ComposerStaticInitb7e75af8cce1b9c2eb429c26ca14a02c
         'Admin\\Post' => __DIR__ . '/../..' . '/activities/Admin/Post.php',
         'Admin\\Settings' => __DIR__ . '/../..' . '/activities/Admin/Settings.php',
         'Admin\\User' => __DIR__ . '/../..' . '/activities/Admin/User.php',
+        'Auth\\Auth' => __DIR__ . '/../..' . '/activities/Auth/Auth.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Parsidev\\Jalali\\JalaliServiceProvider' => __DIR__ . '/../..' . '/lib/Parsidev/Jalali/JalaliServiceProvider.php',
         'Parsidev\\Jalali\\jDate' => __DIR__ . '/../..' . '/lib/Parsidev/Jalali/jDate.php',

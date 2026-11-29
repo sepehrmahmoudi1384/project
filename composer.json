@@ -3,6 +3,7 @@
         "classmap": [
             "database",
             "activities/Admin",
+            "activities/Auth",
             "lib/Parsidev/Jalali"
         ]
     }

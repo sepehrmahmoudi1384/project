@@ -14,6 +14,7 @@ return array(
     'Admin\\Post' => $baseDir . '/activities/Admin/Post.php',
     'Admin\\Settings' => $baseDir . '/activities/Admin/Settings.php',
     'Admin\\User' => $baseDir . '/activities/Admin/User.php',
+    'Auth\\Auth' => $baseDir . '/activities/Auth/Auth.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'Parsidev\\Jalali\\JalaliServiceProvider' => $baseDir . '/lib/Parsidev/Jalali/JalaliServiceProvider.php',
     'Parsidev\\Jalali\\jDate' => $baseDir . '/lib/Parsidev/Jalali/jDate.php',
