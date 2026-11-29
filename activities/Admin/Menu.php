@@ -50,8 +50,10 @@ class Menu extends Admin
         $parentMenus = $db
             ->select("SELECT * 
                 FROM menus 
-                WHERE parent_id IS NULL AND id <> ?", [$menu['id']])
+                WHERE parent_id IS NULL")
             ->fetchAll();
+
+        $parentMenus = array_filter($parentMenus, fn($m) => $m['id'] != $id);
 
         require_once BASE_PATH . '/template/admin/menus/edit.php';
     }
