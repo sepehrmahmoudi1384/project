@@ -240,6 +240,7 @@ uri('admin/settings/update', 'Admin\Settings', 'update', 'POST');
 // Auth
 uri('register', 'Auth\Auth', 'register');
 uri('register/store', 'Auth\Auth', 'registerStore', 'POST');
+uri('activation/{verify_token}', 'Auth\Auth', 'activation');
 
 
 // show 404 if no url match

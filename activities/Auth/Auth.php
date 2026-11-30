@@ -71,13 +71,13 @@ class Auth
         string $username,
         string $verifyToken
     ) {
-        $message = "
+        $message = <<<MESSAGE
         <h1>فعالسازی حساب کاربری</h1>
         <p>$username عزیز لطفا برای فعالسازی حساب کاربری خود روی لینک زیر کلیک نمایید</p>
         <div>
-            <a href=''>فعالسازی حساب</a>
+            <a href="<?= url('activation/$verifyToken') ?>">فعالسازی حساب</a>
         </div>
-        ";
+        MESSAGE;
         return $message;
     }
 
