@@ -237,5 +237,10 @@ uri('admin/settings', 'Admin\Settings', 'index');
 uri('admin/settings/edit', 'Admin\Settings', 'edit');
 uri('admin/settings/update', 'Admin\Settings', 'update', 'POST');
 
+// Auth
+uri('register', 'Auth\Auth', 'register');
+uri('register/store', 'Auth\Auth', 'registerStore', 'POST');
+
+
 // show 404 if no url match
 echo '404 - Not Found';
