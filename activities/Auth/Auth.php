@@ -71,13 +71,12 @@ class Auth
         string $username,
         string $verifyToken
     ) {
-        $message = <<<MESSAGE
+        $message = '
         <h1>فعالسازی حساب کاربری</h1>
-        <p>$username عزیز لطفا برای فعالسازی حساب کاربری خود روی لینک زیر کلیک نمایید</p>
+        <p>' . $username . ' عزیز لطفا برای فعالسازی حساب کاربری خود روی لینک زیر کلیک نمایید</p>
         <div>
-            <a href="<?= url('activation/$verifyToken') ?>">فعالسازی حساب</a>
-        </div>
-        MESSAGE;
+            <a href="' . url("activation/$verifyToken") . '">فعالسازی حساب</a>
+        </div>';
         return $message;
     }
 
@@ -114,7 +113,7 @@ class Auth
 
             $randomToken = $this->random();
             $activationMessage = $this->activationMessage($request['username'], $randomToken);
-            
+
             $result = $this->sendMail(
                 $request['email'],
                 'فعالسازی حساب کاربری',
@@ -130,5 +129,23 @@ class Auth
                 $this->redirectBack();
             }
         }
+    }
+
+    function activation(string $verifyToken)
+    {
+        $db = new Database;
+        $user = $db
+            ->select(
+                "SELECT * FROM users WHERE verify_token=? AND is_active = 0",
+                [$verifyToken]
+            )
+            ->fetch();
+
+        if (!$user) {
+            $this->redirect('login');
+        }
+
+        $db->update('users', $user['id'], ['is_active'], [1]);
+        $this->redirect('login');
     }
 }
