@@ -28,7 +28,7 @@ define('MAIL_USERNAME', 'onlinephp80@gmail.com');
 define('MAIL_PASSWORD', 'xcyy eyxq vzpf bxvd');
 define('MAIL_PORT', 587);
 define('SENDER_MAIL', 'onlinephp80@gmail.com');
-define('SENDER_NAME', 'سایت خبری پارسیان');
+define('SENDER_NAME', 'سایت خبری');
 
 
 
@@ -241,6 +241,8 @@ uri('admin/settings/update', 'Admin\Settings', 'update', 'POST');
 uri('register', 'Auth\Auth', 'register');
 uri('register/store', 'Auth\Auth', 'registerStore', 'POST');
 uri('activation/{verify_token}', 'Auth\Auth', 'activation');
+uri('login', 'Auth\Auth', 'login');
+uri('check-login', 'Auth\Auth', 'checkLogin', 'POST');
 
 
 // show 404 if no url match

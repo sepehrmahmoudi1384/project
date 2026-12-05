@@ -19,8 +19,17 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
                         Register
                     </span>
 
-                    <div class="mb-2 alert alert-danger"> <small class="form-text text-danger">خطا</small> </div>
 
+                    <?php
+                    $message = flash('register_error');
+                    if (!empty($message)):
+                    ?>
+                        <div class="mb-2 alert alert-danger">
+                            <small class="form-text text-danger">
+                                <?= $message ?>
+                            </small>
+                        </div>
+                    <?php endif ?>
 
 
                     <div class="wrap-input100 validate-input" data-validate="Valid email is required: ex@abc.xyz">
@@ -63,7 +72,7 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
                     </div>
 
                     <div class="text-center p-t-136">
-                        <a class="txt2" href="#">
+                        <a class="txt2" href="<?= url('login') ?>">
                             Login your Account
                             <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
                         </a>

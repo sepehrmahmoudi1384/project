@@ -35,22 +35,22 @@ class Auth
 
         try {
             //Server settings
-            $mail->SMTPDebug = SMTP::DEBUG_OFF;                      //Enable verbose debug output
+            $mail->SMTPDebug = SMTP::DEBUG_OFF;
             $mail->CharSet = "UTF-8";
-            $mail->isSMTP();                                            //Send using SMTP
-            $mail->Host       = MAIL_HOST;                     //Set the SMTP server to send through
-            $mail->SMTPAuth   = SMTP_AUTH;                                   //Enable SMTP authentication
-            $mail->Username   = MAIL_USERNAME;                     //SMTP username
-            $mail->Password   = MAIL_PASSWORD;                               //SMTP password
-            $mail->SMTPSecure = 'tls';            //Enable implicit TLS encryption
-            $mail->Port       = MAIL_PORT;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+            $mail->isSMTP();
+            $mail->Host       = MAIL_HOST;
+            $mail->SMTPAuth   = SMTP_AUTH;
+            $mail->Username   = MAIL_USERNAME;
+            $mail->Password   = MAIL_PASSWORD;
+            $mail->SMTPSecure = 'tls';
+            $mail->Port       = MAIL_PORT;
 
             //Recipients
             $mail->setFrom(SENDER_MAIL, SENDER_NAME);
             $mail->addAddress($emailAddress);
 
             //Content
-            $mail->isHTML(true);                                  //Set email format to HTML
+            $mail->isHTML(true);
             $mail->Subject = $subject;
             $mail->Body    = $body;
 
@@ -147,5 +147,49 @@ class Auth
 
         $db->update('users', $user['id'], ['is_active'], [1]);
         $this->redirect('login');
+    }
+
+    function login()
+    {
+        require_once BASE_PATH . '/template/auth/login.php';
+    }
+
+    function checkLogin(array $request)
+    {
+        if (
+            empty($request['email']) ||
+            empty($request['password'])
+        ) {
+            flash('login_error', 'all fields are required');
+            $this->redirectBack();
+        } else {
+            $db = new Database;
+            $user = $db
+                ->select(
+                    "SELECT * FROM users WHERE email=?",
+                    [$request['email']]
+                )
+                ->fetch();
+
+            if (!$user) {
+                flash('login_error', "user with this info not found");
+                $this->redirectBack();
+            }
+
+            if ($user['is_active'] !== 1) {
+                flash('login_error', "user is not actived");
+                $this->redirectBack();
+            }
+
+            if (
+                !password_verify($request['password'], $user['password'])
+            ) {
+                flash('login_error', "user with this info not found");
+                $this->redirectBack();
+            }
+
+            $_SESSION['user'] = $user['id'];
+            $this->redirect('admin');
+        }
     }
 }
