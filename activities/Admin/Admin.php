@@ -2,8 +2,16 @@
 
 namespace Admin;
 
+use Auth\Auth;
+
 class Admin
 {
+    public function __construct()
+    {
+        $auth = new Auth;
+        $auth->checkAdmin();
+    }
+
     protected function redirect(string $url)
     {
         header("Location: " . (trim(BASE_URL, '/ ') . '/' . trim($url, '/ ')));

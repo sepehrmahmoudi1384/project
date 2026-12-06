@@ -186,7 +186,7 @@ function uri(
 
 //
 // reserve addresses
-
+    
 // category
 uri('admin/category', 'Admin\Category', 'index');
 uri('admin/category/create', 'Admin\Category', 'create');

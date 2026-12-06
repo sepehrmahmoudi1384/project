@@ -151,6 +151,10 @@ class Auth
 
     function login()
     {
+        if (isset($_SESSION['user'])) {
+            $this->redirect('admin');
+        }
+
         require_once BASE_PATH . '/template/auth/login.php';
     }
 
@@ -190,6 +194,29 @@ class Auth
 
             $_SESSION['user'] = $user['id'];
             $this->redirect('admin');
+        }
+    }
+
+    public function checkAdmin()
+    {
+        if (!isset($_SESSION['user'])) {
+            $this->redirect('home');
+        }
+
+        $db = new Database;
+        $user = $db
+            ->select(
+                "SELECT * FROM users WHERE id=?",
+                [$_SESSION['user']]
+            )
+            ->fetch();
+
+        if (!$user) {
+            $this->redirect('home');
+        }
+
+        if ($user['permission'] !== 'admin') {
+            $this->redirect('home');
         }
     }
 }

@@ -2,6 +2,7 @@
 <html lang="en">
 
 <?php 
+$title = 'Register';
 require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
 ?>
 
