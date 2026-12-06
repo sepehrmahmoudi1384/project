@@ -219,4 +219,14 @@ class Auth
             $this->redirect('home');
         }
     }
+
+    public function logout()
+    {
+        if (isset($_SESSION['user'])) {
+            unset($_SESSION['user']);
+            session_destroy();
+        }
+        
+        $this->redirect('login');
+    }
 }
