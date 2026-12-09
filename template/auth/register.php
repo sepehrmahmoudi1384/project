@@ -67,8 +67,8 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
                         <span class="txt1">
                             Forgot
                         </span>
-                        <a class="txt2" href="#">
-                            Username / Password?
+                        <a class="txt2" href="<?= url('forgot') ?>">
+                            Password?
                         </a>
                     </div>
 

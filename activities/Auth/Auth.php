@@ -20,7 +20,7 @@ class Auth
         header("Location: " . $_SERVER['HTTP_REFERER']);
         exit;
     }
-
+    
     private function hash(string $password)
     {
         return password_hash($password, PASSWORD_DEFAULT);
@@ -228,5 +228,55 @@ class Auth
         }
         
         $this->redirect('login');
+    }
+
+    public function forgot()
+    {
+        require_once BASE_PATH . '/template/auth/forgot.php';
+    }
+
+    public function forgotMessage(
+        string $username,
+        string $forgotToken
+    ) {
+        $message = '
+        <h1>بازیابی کلمه عبور حساب کاربری</h1>
+        <p>' . $username . ' عزیز لطفا برای بازیابی کلمه عبور حساب کاربری خود روی لینک زیر کلیک نمایید</p>
+        <div>
+            <a href="' . url("password-reset-form/$forgotToken") . '">بازیابی کلمه عبور</a>
+        </div>';
+        return $message;
+    }
+
+    public function forgotRequest($request)
+    {
+        $db = new Database;
+        $user = $db
+            ->select("SELECT * FROM users WHERE email=?", [$request['email']])
+            ->fetch();
+
+        if(!$user){
+            flash("forgot_error", "user with this email not exists");
+            $this->redirectBack();
+        }
+
+        if($user['is_active'] !== 1){
+            flash("forgot_error", "user is not actived");
+            $this->redirectBack();
+        }
+
+        $randomToken = $this->random();
+        $forgotMessage = $this->forgotMessage($user['username'], $randomToken);
+        $result = $this->sendMail($request['email'], 'فراموشی کلمه عبور', $forgotMessage);
+
+        if($result){
+            $db->update(
+                'users', 
+                $user['id'], 
+                ['forgot_token', 'forgot_token_expire'],
+                [$randomToken, date('Y-m-d H:i:s', strtotime('+15 minutes'))]
+            );
+            $this->redirect('');
+        }
     }
 }

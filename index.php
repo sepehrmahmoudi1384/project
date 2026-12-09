@@ -50,7 +50,7 @@ displayError(DISPLAY_ERROR);
 //
 // helpers
 
-function jalali_date(string $date)
+function jalali_date($date)
 {
     return \Parsidev\Jalali\jDate::forge($date)->format('datetime');
 }
@@ -67,7 +67,7 @@ function currentDomain()
     return protocol() . $_SERVER['HTTP_HOST'];
 }
 
-function dd(mixed $data)
+function dd($data)
 {
     echo '<pre>';
     var_dump($data);
@@ -75,14 +75,14 @@ function dd(mixed $data)
     die;
 }
 
-function asset(string $src)
+function asset($src)
 {
     $domain = rtrim(BASE_URL, '/ ');
     $src = trim($src, '/ ');
     return $domain . '/' . $src;
 }
 
-function url(string $url)
+function url($url)
 {
     $domain = rtrim(BASE_URL, '/ ');
     $url = trim($url, '/ ');
@@ -99,7 +99,7 @@ function requestMethod()
     return $_SERVER['REQUEST_METHOD'];
 }
 
-function displayError(bool $display)
+function displayError($display)
 {
     if ($display) {
         ini_set('display_errors', 1);
@@ -119,7 +119,7 @@ if (isset($_SESSION[FLASH])) {
     unset($_SESSION[FLASH]);
 }
 
-function flash(string $name, ?string $message = null)
+function flash($name, $message = null)
 {
     if ($message === null) {
         global $flashMessage;
@@ -132,10 +132,10 @@ function flash(string $name, ?string $message = null)
 }
 
 function uri(
-    string $reservedUrl,
-    string $class,
-    string $method,
-    string $requestMethod = 'GET'
+    $reservedUrl,
+    $class,
+    $method,
+    $requestMethod = 'GET'
 ) {
     if (requestMethod() !== $requestMethod)
         return;
@@ -244,6 +244,8 @@ uri('activation/{verify_token}', 'Auth\Auth', 'activation');
 uri('login', 'Auth\Auth', 'login');
 uri('check-login', 'Auth\Auth', 'checkLogin', 'POST');
 uri('logout', 'Auth\Auth', 'logout');
+uri('forgot', 'Auth\Auth', 'forgot');
+uri('forgot/request', 'Auth\Auth', 'forgotRequest', 'POST');
 
 
 // show 404 if no url match
