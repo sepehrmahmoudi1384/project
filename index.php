@@ -246,6 +246,8 @@ uri('check-login', 'Auth\Auth', 'checkLogin', 'POST');
 uri('logout', 'Auth\Auth', 'logout');
 uri('forgot', 'Auth\Auth', 'forgot');
 uri('forgot/request', 'Auth\Auth', 'forgotRequest', 'POST');
+uri('reset-password-form/{forgot_token}', 'Auth\Auth', 'resetPasswordForm');
+uri('reset-password/{forgot_token}', 'Auth\Auth', 'resetPassword', 'POST');
 
 
 // show 404 if no url match

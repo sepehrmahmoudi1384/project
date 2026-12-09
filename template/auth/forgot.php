@@ -2,7 +2,7 @@
 <html lang="en">
 
 <?php 
-$title = 'Register';
+$title = 'Forgot Password';
 require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
 ?>
 
@@ -42,7 +42,7 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
 
                     <div class="container-login100-form-btn">
                         <button type="submit" class="login100-form-btn">
-                            REQUEST
+                            SEND
                         </button>
                     </div>
 

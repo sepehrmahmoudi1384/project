@@ -292,4 +292,44 @@ class Auth
             $this->redirectBack();
         }
     }
+
+    public function resetPasswordForm($forgotToken)
+    {
+        require_once BASE_PATH . '/template/auth/reset-password.php';        
+    }
+
+    public function resetPassword($request, $forgotToken)
+    {
+        if(!isset($request['password'])){
+            flash('reset_error', 'password field is required');
+            $this->redirectBack();
+        }
+        if(strlen($request['password']) < 8){
+            flash('reset_error', 'password field must be at least 8 characters');
+            $this->redirectBack();
+        }
+
+        $db = new Database;
+        $user = $db
+            ->select("SELECT * FROM users WHERE forgot_token=?", [$forgotToken])
+            ->fetch();
+        
+        if(!$user){
+            flash('reset_error', 'user not found');
+            $this->redirectBack();
+        }
+
+        if($user['forgot_token_expire'] < date('Y-m-d H:i:s')){
+            flash('reset_error', 'your password reset request is expired');
+            $this->redirectBack();
+        }
+
+        $db->update(
+            'users',
+            $user['id'],
+            ['password'],
+            [$this->hash($request['password'])]
+        );
+        $this->redirect('login');
+    }
 }
