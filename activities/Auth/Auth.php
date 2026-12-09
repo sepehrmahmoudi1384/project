@@ -243,17 +243,27 @@ class Auth
         <h1>بازیابی کلمه عبور حساب کاربری</h1>
         <p>' . $username . ' عزیز لطفا برای بازیابی کلمه عبور حساب کاربری خود روی لینک زیر کلیک نمایید</p>
         <div>
-            <a href="' . url("password-reset-form/$forgotToken") . '">بازیابی کلمه عبور</a>
+            <a href="' . url("reset-password-form/$forgotToken") . '">بازیابی کلمه عبور</a>
         </div>';
         return $message;
     }
 
     public function forgotRequest($request)
     {
+        if(empty($request['email'])){
+            flash("forgot_error", "email field is required");
+            $this->redirectBack();
+        } 
+
+        if(!filter_var($request['email'], FILTER_VALIDATE_EMAIL)){
+            flash("forgot_error", "email is not in correct format ");
+            $this->redirectBack();
+        }
+
         $db = new Database;
         $user = $db
             ->select("SELECT * FROM users WHERE email=?", [$request['email']])
-            ->fetch();
+            ->fetch(); 
 
         if(!$user){
             flash("forgot_error", "user with this email not exists");
@@ -276,7 +286,10 @@ class Auth
                 ['forgot_token', 'forgot_token_expire'],
                 [$randomToken, date('Y-m-d H:i:s', strtotime('+15 minutes'))]
             );
-            $this->redirect('');
+            $this->redirect('login');
+        } else {
+            flash("forgot_error", "email is not sent");
+            $this->redirectBack();
         }
     }
 }
