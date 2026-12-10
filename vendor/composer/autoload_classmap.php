@@ -10,6 +10,7 @@ return array(
     'Admin\\Banner' => $baseDir . '/activities/Admin/Banner.php',
     'Admin\\Category' => $baseDir . '/activities/Admin/Category.php',
     'Admin\\Comment' => $baseDir . '/activities/Admin/Comment.php',
+    'Admin\\Dashboard' => $baseDir . '/activities/Admin/Dashboard.php',
     'Admin\\Menu' => $baseDir . '/activities/Admin/Menu.php',
     'Admin\\Post' => $baseDir . '/activities/Admin/Post.php',
     'Admin\\Settings' => $baseDir . '/activities/Admin/Settings.php',

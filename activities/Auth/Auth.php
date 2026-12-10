@@ -92,10 +92,13 @@ class Auth
             empty($request['username']) ||
             empty($request['password'])
         ) {
+            flash('register_error', "all fields are required");
             $this->redirectBack();
         } elseif (strlen($request['password']) < 8) {
+            flash('register_error', "password must have at least 8 characters");
             $this->redirectBack();
         } elseif (!filter_var($request['email'], FILTER_VALIDATE_EMAIL)) {
+            flash('register_error', "email is not in valid format");
             $this->redirectBack();
         } else {
             // check if user not exists before
@@ -108,6 +111,7 @@ class Auth
                 ->fetch();
 
             if ($user != null) {
+                flash('register_error', "a user already exists with this email");
                 $this->redirectBack();
             }
 
@@ -126,6 +130,7 @@ class Auth
                 $db->insert('users', array_keys($request), $request);
                 $this->redirect('login');
             } else {
+                flash('register_error', "cannot send activation email");
                 $this->redirectBack();
             }
         }

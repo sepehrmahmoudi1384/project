@@ -11,6 +11,7 @@ class ComposerStaticInitb7e75af8cce1b9c2eb429c26ca14a02c
         'Admin\\Banner' => __DIR__ . '/../..' . '/activities/Admin/Banner.php',
         'Admin\\Category' => __DIR__ . '/../..' . '/activities/Admin/Category.php',
         'Admin\\Comment' => __DIR__ . '/../..' . '/activities/Admin/Comment.php',
+        'Admin\\Dashboard' => __DIR__ . '/../..' . '/activities/Admin/Dashboard.php',
         'Admin\\Menu' => __DIR__ . '/../..' . '/activities/Admin/Menu.php',
         'Admin\\Post' => __DIR__ . '/../..' . '/activities/Admin/Post.php',
         'Admin\\Settings' => __DIR__ . '/../..' . '/activities/Admin/Settings.php',
