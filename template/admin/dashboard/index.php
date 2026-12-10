@@ -75,19 +75,19 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
                     </tr>
                 </thead>
                 <tbody>
-
-                    <tr>
-                        <td>
-                            <a class="text-primary" href="">
-                                ss
-                            </a>
-                        </td>
-                        <td>
-                            ss
-                        </td>
-                        <td><span class="badge badge-secondary">ss</span></td>
-                    </tr>
-
+                    <?php foreach ($mostViewedPosts as $post): ?>
+                        <tr>
+                            <td>
+                                <a class="text-primary" href="<?= url('admin/post/edit/' . $post['id']) ?>">
+                                    <?= $post['id'] ?>
+                                </a>
+                            </td>
+                            <td>
+                                <?= substr($post['title'], 0, 20) ?>...
+                            </td>
+                            <td><span class="badge badge-secondary"><?= $post['view'] ?></span></td>
+                        </tr>
+                    <?php endforeach ?>
 
                 </tbody>
             </table>
@@ -108,20 +108,19 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
                     </tr>
                 </thead>
                 <tbody>
-
-                    <tr>
-                        <td>
-                            <a class="text-primary" href="">
-                                ss
-                            </a>
-                        </td>
-                        <td>
-                            ss
-                        </td>
-                        <td><span class="badge badge-success">ss</span></td>
-                    </tr>
-
-
+                    <?php foreach ($mostCommentedPosts as $post): ?>
+                        <tr>
+                            <td>
+                                <a class="text-primary" href="<?= url('admin/post/edit/' . $post['post_id']) ?>">
+                                    <?= $post['post_id'] ?>
+                                </a>
+                            </td>
+                            <td>
+                                <?= substr($post['post_title'], 0, 20) ?>...
+                            </td>
+                            <td><span class="badge badge-success"><?= $post['comment_count'] ?></span></td>
+                        </tr>
+                    <?php endforeach ?>
                 </tbody>
             </table>
         </div>
@@ -141,24 +140,35 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
                     </tr>
                 </thead>
                 <tbody>
-
-
-                    <tr>
-                        <td>
-                            <a class="text-primary" href="">
-                                ss
-                            </a>
-                        </td>
-                        <td>
-                            ss
-                        </td>
-                        <td>
-                            ss
-                        </td>
-                        <td><span class="badge badge-warning">ss</span></td>
-                    </tr>
-
-
+                    <?php foreach ($lastComments as $comment): ?>
+                        <tr>
+                            <td>
+                                <a class="text-primary" href="complete-this!!!">
+                                    <?= $comment['comment_id'] ?>
+                                </a>
+                            </td>
+                            <td>
+                                <?= substr($comment['username'], 0, 10) ?>...
+                            </td>
+                            <td>
+                                <?= mb_substr($comment['comment'], 0, 15) ?>...
+                            </td>
+                            <td>
+                                <?php switch ($comment['status']) {
+                                    case 'approved': ?>
+                                        <span class="badge badge-success">Approved</span>
+                                        <?php break; ?>
+                                    <?php
+                                    case 'seen': ?>
+                                        <span class="badge badge-primary">Seen</span>
+                                        <?php break; ?>
+                                    <?php
+                                    case 'unseen': ?>
+                                        <span class="badge badge-danger">Unseen</span>
+                                <?php } ?>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
                 </tbody>
             </table>
         </div>
