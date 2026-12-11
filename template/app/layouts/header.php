@@ -5,17 +5,17 @@
     <!-- Mobile Specific Meta -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Favicon-->
-    <link rel="shortcut icon" href="img/fav.png">
+    <link rel="shortcut icon" href="<?= asset($settings['icon']) ?>">
     <!-- Author Meta -->
     <meta name="author" content="colorlib">
     <!-- Meta Description -->
-    <meta name="description" content="">
+    <meta name="description" content="<?= $settings['description'] ?>">
     <!-- Meta Keyword -->
-    <meta name="keywords" content="">
+    <meta name="keywords" content="<?= $settings['keywords'] ?>">
     <!-- meta character set -->
     <meta charset="UTF-8">
     <!-- Site Title -->
-    <title>Magazine</title>
+    <title><?= $settings['title'] ?></title>
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,400,300,500,600,700" rel="stylesheet">
     <!--
 		CSS
@@ -45,12 +45,6 @@
                             <li><a href="#"><i class="fa fa-behance"></i></a></li>
                         </ul>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6 col-6 header-top-right no-padding">
-                        <ul>
-                            <li><a href="tel:+440 012 3654 896"><span class="lnr lnr-phone-handset"></span><span>+440 012 3654 896</span></a></li>
-                            <li><a href="mailto:support@colorlib.com"><span class="lnr lnr-envelope"></span><span>support@colorlib.com</span></a></li>
-                        </ul>
-                    </div>
                 </div>
             </div>
         </div>
@@ -72,11 +66,9 @@
             <div class="row align-items-center justify-content-between">
                 <nav id="nav-menu-container">
                     <ul class="nav-menu">
-                        <li class="menu-active"><a href="index.html">منو ۱</a></li>
-                        <li><a href="archive.html">منو ۲</a></li>
-                        <li><a href="category.html">منو ۳</a></li>
-                        <li class="menu-has-children"><a href="">منو ۴</a>
-                        </li>
+                        <?php foreach ($menus as $menu): ?>
+                            <li><a href="<?= $menu['url'] ?>"><?= $menu['name'] ?></a></li>
+                        <?php endforeach ?>
                     </ul>
                 </nav>
                 <!-- #nav-menu-container -->
@@ -84,10 +76,10 @@
                     <form class="Search">
                         <input type="text" class="form-control Search-box" name="Search-box" id="Search-box" placeholder="جستجو">
                         <label for="Search-box" class="Search-box-label">
-								<span class="lnr lnr-magnifier"></span>
-							</label>
+                            <span class="lnr lnr-magnifier"></span>
+                        </label>
                         <span class="Search-close">
-								<span class="lnr lnr-cross"></span>
+                            <span class="lnr lnr-cross"></span>
                         </span>
                     </form>
                 </div>
