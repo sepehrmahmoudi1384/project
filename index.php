@@ -2,6 +2,7 @@
 
 use Admin\Admin;
 use Auth\Auth;
+use App\Home;
 
 session_start();
 
@@ -186,6 +187,14 @@ function uri(
 
 //
 // reserve addresses
+
+// app
+uri('', 'App\Home', 'index');
+uri('/home', 'App\Home', 'index');
+uri('show-post/{id}', 'App\Home', 'show');
+uri('show-category/{id}', 'App\Home', 'category');
+uri('comment-store', 'App\Home', 'commentStore', 'POST');
+
 
 // dashboard
 uri('admin', 'Admin\Dashboard', 'index');

@@ -16,6 +16,7 @@ class ComposerStaticInitb7e75af8cce1b9c2eb429c26ca14a02c
         'Admin\\Post' => __DIR__ . '/../..' . '/activities/Admin/Post.php',
         'Admin\\Settings' => __DIR__ . '/../..' . '/activities/Admin/Settings.php',
         'Admin\\User' => __DIR__ . '/../..' . '/activities/Admin/User.php',
+        'App\\Home' => __DIR__ . '/../..' . '/activities/App/Home.php',
         'Auth\\Auth' => __DIR__ . '/../..' . '/activities/Auth/Auth.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'PHPMailer\\PHPMailer\\Exception' => __DIR__ . '/../..' . '/lib/PHPMailer/PHPMailer/Exception.php',

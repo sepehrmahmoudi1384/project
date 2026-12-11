@@ -4,6 +4,7 @@
             "database",
             "activities/Admin",
             "activities/Auth",
+            "activities/App",
             "lib/Parsidev/Jalali",
             "lib/PHPMailer/PHPMailer"
         ]

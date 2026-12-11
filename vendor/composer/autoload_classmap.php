@@ -15,6 +15,7 @@ return array(
     'Admin\\Post' => $baseDir . '/activities/Admin/Post.php',
     'Admin\\Settings' => $baseDir . '/activities/Admin/Settings.php',
     'Admin\\User' => $baseDir . '/activities/Admin/User.php',
+    'App\\Home' => $baseDir . '/activities/App/Home.php',
     'Auth\\Auth' => $baseDir . '/activities/Auth/Auth.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'PHPMailer\\PHPMailer\\Exception' => $baseDir . '/lib/PHPMailer/PHPMailer/Exception.php',
