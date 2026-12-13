@@ -8,29 +8,71 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
         <div class="container no-padding">
             <div class="row small-gutters">
                 <div class="col-lg-8 top-post-left">
-                    <div class="feature-image-thumb relative">
-                        <div class="overlay overlay-bg"></div>
-                        <img class="img-fluid" src="img/top-post1.jpg" alt="">
-                    </div>
-                    <div class="top-post-details">
-                        <ul class="tags">
-                            <li><a href="#">دسته بندی</a></li>
-                        </ul>
-                        <a href="image-post.html">
-                            <h3>عنوان خبر</h3>
-                        </a>
-                        <ul class="meta">
-                            <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                            <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                            <li><a href="#">۵<span class="lnr lnr-bubble"></span></a></li>
-                        </ul>
-                    </div>
+                    <?php if (isset($topSelectedPosts[0])): ?>
+                        <div class="feature-image-thumb relative">
+                            <div class="overlay overlay-bg"></div>
+                            <img class="img-fluid" src="<?= asset($topSelectedPosts[0]['image']) ?>" alt="<?= $topSelectedPosts[0]['title'] ?>">
+                        </div>
+                        <div class="top-post-details">
+                            <ul class="tags">
+                                <li><a href="#"><?= $topSelectedPosts[0]['category_name'] ?></a></li>
+                            </ul>
+                            <a href="image-post.html">
+                                <h3><?= $topSelectedPosts[0]['title'] ?></h3>
+                            </a>
+                            <ul class="meta">
+                                <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[0]['username'] ?></a></li>
+                                <li><a href="#"><?= jalali_date($topSelectedPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                <li><a href="#"><?= $topSelectedPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                            </ul>
+                        </div>
+                    <?php endif ?>
                 </div>
+                <div class="col-lg-4 top-post-right">
+                    <?php if (isset($topSelectedPosts[1])): ?>
+                        <div class="single-top-post">
+                            <div class="feature-image-thumb relative">
+                                <div class="overlay overlay-bg"></div>
+                                <img class="img-fluid" src="<?= asset($topSelectedPosts[1]['image']) ?>" alt="<?= $topSelectedPosts[1]['title'] ?>">
+                            </div>
+                            <div class="top-post-details">
+                                <ul class="tags">
+                                    <li><a href="#"><?= $topSelectedPosts[1]['category_name'] ?></a></li>
+                                </ul>
+                                <a href="image-post.html">
+                                    <h4><?= $topSelectedPosts[1]['title'] ?></h4>
+                                </a>
+                                <ul class="meta">
+                                    <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[1]['username'] ?></a></li>
+                                    <li><a href="#"><?= jalali_date($topSelectedPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                    <li><a href="#"> <?= $topSelectedPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    <?php endif ?>
 
-                <?php
-                require_once BASE_PATH . '/template/app/layouts/sidebar.php';
-                ?>
-
+                    <?php if (isset($topSelectedPosts[2])): ?>
+                        <div class="single-top-post mt-10">
+                            <div class="feature-image-thumb relative">
+                                <div class="overlay overlay-bg"></div>
+                                <img class="img-fluid" src="<?= asset($topSelectedPosts[2]['image']) ?>" alt="<?= $topSelectedPosts[2]['title'] ?>">
+                            </div>
+                            <div class="top-post-details">
+                                <ul class="tags">
+                                    <li><a href="#"><?= $topSelectedPosts[2]['category_name'] ?></a></li>
+                                </ul>
+                                <a href="image-post.html">
+                                    <h4><?= $topSelectedPosts[2]['title'] ?></h4>
+                                </a>
+                                <ul class="meta">
+                                    <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[2]['username'] ?></a></li>
+                                    <li><a href="#"><?= jalali_date($topSelectedPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                    <li><a href="#"><?= $topSelectedPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    <?php endif ?>
+                </div>
                 <div class="col-lg-12">
                     <div class="news-tracker-wrap">
                         <h6><span>خبر فوری:</span> <a href="#">مربی تیم ایران اخراج شد</a></h6>

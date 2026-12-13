@@ -17,6 +17,20 @@ class Home
         $menus = $db
             ->select('SELECT * FROM menus WHERE parent_id IS NULL')
             ->fetchAll();
+
+        $topSelectedPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                WHERE selected=2
+                ORDER BY created_at DESC
+                LIMIT 3"
+            )->fetchAll();
+        
         require_once BASE_PATH . '/template/app/index.php';
     }
 
