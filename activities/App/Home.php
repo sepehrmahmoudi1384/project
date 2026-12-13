@@ -31,6 +31,26 @@ class Home
                 LIMIT 3"
             )->fetchAll();
         
+        $breakingNews = $db
+            ->select("SELECT * FROM posts WHERE breaking_news=2 ORDER BY created_at LIMIT 1")
+            ->fetch();
+        
+        $latestPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                ORDER BY created_at DESC
+                LIMIT 4"
+            )->fetchAll();
+
+        $bodyBanner = $db
+            ->select("SELECT * FROM banners LIMIT 1")
+            ->fetch();
+        
         require_once BASE_PATH . '/template/app/index.php';
     }
 

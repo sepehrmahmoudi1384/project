@@ -74,9 +74,13 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                     <?php endif ?>
                 </div>
                 <div class="col-lg-12">
-                    <div class="news-tracker-wrap">
-                        <h6><span>خبر فوری:</span> <a href="#">مربی تیم ایران اخراج شد</a></h6>
-                    </div>
+                    <?php if (!empty($breakingNews)): ?>
+                        <div class="news-tracker-wrap">
+                            <h6>
+                                <span>خبر فوری:</span> <a href="<?= url('show-post/' . $breakingNews['id']) ?>"><?= $breakingNews['title'] ?></a>
+                            </h6>
+                        </div>
+                    <?php endif ?>
                 </div>
             </div>
         </div>
@@ -90,102 +94,36 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                     <!-- Start latest-post Area -->
                     <div class="latest-post-wrap">
                         <h4 class="cat-title">آخرین اخبار</h4>
-                        <div class="single-latest-post row align-items-center">
-                            <div class="col-lg-5 post-left">
-                                <div class="feature-img relative">
-                                    <div class="overlay overlay-bg"></div>
-                                    <img class="img-fluid" src="img/l1.jpg" alt="">
+                        <?php foreach ($latestPosts as $post): ?>
+                            <div class="single-latest-post row align-items-center">
+                                <div class="col-lg-5 post-left">
+                                    <div class="feature-img relative">
+                                        <div class="overlay overlay-bg"></div>
+                                        <img class="img-fluid" src="<?= asset($post['image']) ?>" alt="<?= $post['title'] ?>">
+                                    </div>
+                                    <ul class="tags">
+                                        <li>
+                                            <a href="<?= url('show-category/' . $post['id']) ?>">
+                                                <?= $post['category_name'] ?>
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </div>
-                                <ul class="tags">
-                                    <li><a href="#">دسته بندی</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-7 post-right">
-                                <a href="image-post.html">
-                                    <h4>عنوان</h4>
-                                </a>
-                                <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                    <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"> ۵<span class="lnr lnr-bubble"></span></a></li>
-                                </ul>
-                                <p class="excert">
-                                    خلاصه متن خبر
-                                </p>
-                            </div>
-                        </div>
-                        <div class="single-latest-post row align-items-center">
-                            <div class="col-lg-5 post-left">
-                                <div class="feature-img relative">
-                                    <div class="overlay overlay-bg"></div>
-                                    <img class="img-fluid" src="img/l1.jpg" alt="">
+                                <div class="col-lg-7 post-right">
+                                    <a href="image-post.html">
+                                        <h4><?= $post['title'] ?></h4>
+                                    </a>
+                                    <ul class="meta">
+                                        <li><a href="#"><span class="lnr lnr-user"></span><?= $post['username'] ?></a></li>
+                                        <li><a href="#"><?= jalali_date($post['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                        <li><a href="#"> <?= $post['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                    </ul>
+                                    <p class="excert">
+                                        <?= substr($post['summary'], 0, 180) ?>
+                                    </p>
                                 </div>
-                                <ul class="tags">
-                                    <li><a href="#">دسته بندی</a></li>
-                                </ul>
                             </div>
-                            <div class="col-lg-7 post-right">
-                                <a href="image-post.html">
-                                    <h4>عنوان</h4>
-                                </a>
-                                <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                    <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"> ۵<span class="lnr lnr-bubble"></span></a></li>
-                                </ul>
-                                <p class="excert">
-                                    خلاصه متن خبر
-                                </p>
-                            </div>
-                        </div>
-                        <div class="single-latest-post row align-items-center">
-                            <div class="col-lg-5 post-left">
-                                <div class="feature-img relative">
-                                    <div class="overlay overlay-bg"></div>
-                                    <img class="img-fluid" src="img/l1.jpg" alt="">
-                                </div>
-                                <ul class="tags">
-                                    <li><a href="#">دسته بندی</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-7 post-right">
-                                <a href="image-post.html">
-                                    <h4>عنوان</h4>
-                                </a>
-                                <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                    <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"> ۵<span class="lnr lnr-bubble"></span></a></li>
-                                </ul>
-                                <p class="excert">
-                                    خلاصه متن خبر
-                                </p>
-                            </div>
-                        </div>
-                        <div class="single-latest-post row align-items-center">
-                            <div class="col-lg-5 post-left">
-                                <div class="feature-img relative">
-                                    <div class="overlay overlay-bg"></div>
-                                    <img class="img-fluid" src="img/l1.jpg" alt="">
-                                </div>
-                                <ul class="tags">
-                                    <li><a href="#">دسته بندی</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-7 post-right">
-                                <a href="image-post.html">
-                                    <h4>عنوان</h4>
-                                </a>
-                                <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                    <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"> ۵<span class="lnr lnr-bubble"></span></a></li>
-                                </ul>
-                                <p class="excert">
-                                    خلاصه متن خبر
-                                </p>
-                            </div>
-                        </div>
+                        <?php endforeach ?>
                     </div>
                     <!-- End latest-post Area -->
 
