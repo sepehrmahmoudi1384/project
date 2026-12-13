@@ -103,7 +103,7 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                     </div>
                                     <ul class="tags">
                                         <li>
-                                            <a href="<?= url('show-category/' . $post['id']) ?>">
+                                            <a href="#">
                                                 <?= $post['category_name'] ?>
                                             </a>
                                         </li>
@@ -128,80 +128,98 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                     <!-- End latest-post Area -->
 
                     <!-- Start banner-ads Area -->
-                    <div class="col-lg-12 ad-widget-wrap mt-30 mb-30">
-                        <img class="img-fluid" src="img/banner-ad.jpg" alt="">
-                    </div>
+                    <?php if (!empty($bodyBanner)): ?>
+                        <div class="col-lg-12 ad-widget-wrap mt-30 mb-30">
+                            <img class="img-fluid" src="<?= asset($bodyBanner['image']) ?>"
+                                alt="<?= $bodyBanner['url'] ?>">
+                        </div>
+                    <?php endif ?>
                     <!-- End banner-ads Area -->
                     <!-- Start popular-post Area -->
                     <div class="popular-post-wrap">
                         <h4 class="title">اخبار پربازدید</h4>
-                        <div class="feature-post relative">
-                            <div class="feature-img relative">
-                                <div class="overlay overlay-bg"></div>
-                                <img class="img-fluid" src="img/f1.jpg" alt="">
+                        <?php if (!empty($popularPosts[0])): ?>
+                            <div class="feature-post relative">
+                                <div class="feature-img relative">
+                                    <div class="overlay overlay-bg"></div>
+                                    <img class="img-fluid"
+                                        src="<?= asset($popularPosts[0]['image']) ?>"
+                                        alt="<?= $popularPosts[0]['title'] ?>">
+                                </div>
+                                <div class="details">
+                                    <ul class="tags">
+                                        <li>
+                                            <a href="#">
+                                                <?= $popularPosts[0]['category_name'] ?>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <a href="image-post.html">
+                                        <h3><?= $popularPosts[0]['title'] ?></h3>
+                                    </a>
+                                    <ul class="meta">
+                                        <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[0]['username'] ?></a></li>
+                                        <li><a href="#"><?= jalali_date($popularPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                        <li><a href="#"><?= $popularPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="details">
-                                <ul class="tags">
-                                    <li><a href="#">دسته بندی</a></li>
-                                </ul>
-                                <a href="image-post.html">
-                                    <h3>عنوان</h3>
-                                </a>
-                                <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                    <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#">۷<span class="lnr lnr-bubble"></span></a></li>
-                                </ul>
-                            </div>
-                        </div>
+                        <?php endif ?>
                         <div class="row mt-20 medium-gutters">
-                            <div class="col-lg-6 single-popular-post">
-                                <div class="feature-img-wrap relative">
-                                    <div class="feature-img relative">
-                                        <div class="overlay overlay-bg"></div>
-                                        <img class="img-fluid" src="img/f2.jpg" alt="">
+                            <?php if (!empty($popularPosts[1])): ?>
+                                <div class="col-lg-6 single-popular-post">
+                                    <div class="feature-img-wrap relative">
+                                        <div class="feature-img relative">
+                                            <div class="overlay overlay-bg"></div>
+                                            <img class="img-fluid"
+                                                src="<?= asset($popularPosts[1]['image']) ?>"
+                                                alt="<?= $popularPosts[1]['title'] ?>">
+                                        </div>
+                                        <ul class="tags">
+                                            <li>
+                                                <a href="#">
+                                                    <?= $popularPosts[1]['category_name'] ?>
+                                                </a>
+                                            </li>
+                                        </ul>
                                     </div>
-                                    <ul class="tags">
-                                        <li><a href="#">دسته بندی</a></li>
-                                    </ul>
-                                </div>
-                                <div class="details">
-                                    <a href="image-post.html">
-                                        <h4>عنوان</h4>
-                                    </a>
-                                    <ul class="meta">
-                                        <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                        <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                        <li><a href="#"> ۵<span class="lnr lnr-bubble"></span></a></li>
-                                    </ul>
-                                    <p class="excert">
-                                        خلاصه متن خبر
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 single-popular-post">
-                                <div class="feature-img-wrap relative">
-                                    <div class="feature-img relative">
-                                        <div class="overlay overlay-bg"></div>
-                                        <img class="img-fluid" src="img/f3.jpg" alt="">
+                                    <div class="details">
+                                        <a href="image-post.html">
+                                            <h4><?= $popularPosts[1]['title'] ?></h4>
+                                        </a>
+                                        <ul class="meta">
+                                            <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[1]['username'] ?></a></li>
+                                            <li><a href="#"><?= jalali_date($popularPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                            <li><a href="#"> <?= $popularPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                        </ul>
                                     </div>
-                                    <ul class="tags">
-                                        <li><a href="#">دسته بندی</a></li>
-                                    </ul>
                                 </div>
-                                <div class="details">
-                                    <a href="image-post.html">
-                                        <h4>عنوان</h4>
-                                    </a>
-                                    <ul class="meta">
-                                        <li><a href="#"><span class="lnr lnr-user"></span>ادمین</a></li>
-                                        <li><a href="#">۱۳۳۹/۲/۴<span class="lnr lnr-calendar-full"></span></a></li>
-                                        <li><a href="#">۷<span class="lnr lnr-bubble"></span></a></li>
-                                    </ul>
-                                    <p class="excert">
-                                        خلاصه متن خبر
+                            <?php endif ?>
+                            <?php if (!empty($popularPosts[2])): ?>
+                                <div class="col-lg-6 single-popular-post">
+                                    <div class="feature-img-wrap relative">
+                                        <div class="feature-img relative">
+                                            <div class="overlay overlay-bg"></div>
+                                            <img class="img-fluid"
+                                                src="<?= asset($popularPosts[2]['image']) ?>"
+                                                alt="<?= $popularPosts[2]['title'] ?>">
+                                        </div>
+                                        <ul class="tags">
+                                            <li><a href="#"><?= $popularPosts[2]['category_name'] ?></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="details">
+                                        <a href="image-post.html">
+                                            <h4><?= $popularPosts[2]['title'] ?></h4>
+                                        </a>
+                                        <ul class="meta">
+                                            <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[2]['username'] ?></a></li>
+                                            <li><a href="#"><?= jalali_date($popularPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
+                                            <li><a href="#"><?= $popularPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                        </ul>
+                                    </div>
                                 </div>
-                            </div>
+                            <?php endif ?>
                         </div>
                     </div>
                     <!-- End popular-post Area -->
