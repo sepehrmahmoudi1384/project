@@ -15,15 +15,15 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                         </div>
                         <div class="top-post-details">
                             <ul class="tags">
-                                <li><a href="#"><?= $topSelectedPosts[0]['category_name'] ?></a></li>
+                                <li><a href="<?= url('show-category/' . $topSelectedPosts[0]['cat_id']) ?>"><?= $topSelectedPosts[0]['category_name'] ?></a></li>
                             </ul>
-                            <a href="image-post.html">
+                            <a href="<?= url('show-post/' . $topSelectedPosts[0]['id']) ?>">
                                 <h3><?= $topSelectedPosts[0]['title'] ?></h3>
                             </a>
                             <ul class="meta">
-                                <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[0]['username'] ?></a></li>
-                                <li><a href="#"><?= jalali_date($topSelectedPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                <li><a href="#"><?= $topSelectedPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                <li><span class="lnr lnr-user"></span><?= $topSelectedPosts[0]['username'] ?></li>
+                                <li><?= jalali_date($topSelectedPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                <li><?= $topSelectedPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                             </ul>
                         </div>
                     <?php endif ?>
@@ -37,15 +37,15 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                             </div>
                             <div class="top-post-details">
                                 <ul class="tags">
-                                    <li><a href="#"><?= $topSelectedPosts[1]['category_name'] ?></a></li>
+                                    <li><a href="<?= url('show-category/' . $topSelectedPosts[1]['cat_id']) ?>"><?= $topSelectedPosts[1]['category_name'] ?></a></li>
                                 </ul>
-                                <a href="image-post.html">
+                                <a href="<?= url('show-post/' . $topSelectedPosts[1]['id']) ?>">
                                     <h4><?= $topSelectedPosts[1]['title'] ?></h4>
                                 </a>
                                 <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[1]['username'] ?></a></li>
-                                    <li><a href="#"><?= jalali_date($topSelectedPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"> <?= $topSelectedPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                    <li><span class="lnr lnr-user"></span><?= $topSelectedPosts[1]['username'] ?></li>
+                                    <li><?= jalali_date($topSelectedPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                    <li> <?= $topSelectedPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                 </ul>
                             </div>
                         </div>
@@ -59,15 +59,15 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                             </div>
                             <div class="top-post-details">
                                 <ul class="tags">
-                                    <li><a href="#"><?= $topSelectedPosts[2]['category_name'] ?></a></li>
+                                    <li><a href="<?= url('show-category/' . $topSelectedPosts[2]['cat_id']) ?>"><?= $topSelectedPosts[2]['category_name'] ?></a></li>
                                 </ul>
-                                <a href="image-post.html">
+                                <a href="<?= url('show-post/' . $topSelectedPosts[2]['id']) ?>">
                                     <h4><?= $topSelectedPosts[2]['title'] ?></h4>
                                 </a>
                                 <ul class="meta">
-                                    <li><a href="#"><span class="lnr lnr-user"></span><?= $topSelectedPosts[2]['username'] ?></a></li>
-                                    <li><a href="#"><?= jalali_date($topSelectedPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                    <li><a href="#"><?= $topSelectedPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                    <li><span class="lnr lnr-user"></span><?= $topSelectedPosts[2]['username'] ?></li>
+                                    <li><?= jalali_date($topSelectedPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                    <li><?= $topSelectedPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                 </ul>
                             </div>
                         </div>
@@ -103,20 +103,20 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                     </div>
                                     <ul class="tags">
                                         <li>
-                                            <a href="#">
+                                            <a href="<?= url('show-category/' . $post['cat_id']) ?>">
                                                 <?= $post['category_name'] ?>
                                             </a>
                                         </li>
                                     </ul>
                                 </div>
                                 <div class="col-lg-7 post-right">
-                                    <a href="image-post.html">
+                                    <a href="<?= url('show-post/' . $post['id']) ?>">
                                         <h4><?= $post['title'] ?></h4>
                                     </a>
                                     <ul class="meta">
-                                        <li><a href="#"><span class="lnr lnr-user"></span><?= $post['username'] ?></a></li>
-                                        <li><a href="#"><?= jalali_date($post['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                        <li><a href="#"> <?= $post['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                        <li><span class="lnr lnr-user"></span><?= $post['username'] ?></li>
+                                        <li><?= jalali_date($post['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                        <li> <?= $post['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                     </ul>
                                     <p class="excert">
                                         <?= substr($post['summary'], 0, 180) ?>
@@ -130,8 +130,10 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                     <!-- Start banner-ads Area -->
                     <?php if (!empty($bodyBanner)): ?>
                         <div class="col-lg-12 ad-widget-wrap mt-30 mb-30">
-                            <img class="img-fluid" src="<?= asset($bodyBanner['image']) ?>"
-                                alt="<?= $bodyBanner['url'] ?>">
+                            <a href="<?= $bodyBanner['url'] ?>">
+                                <img class="img-fluid" src="<?= asset($bodyBanner['image']) ?>"
+                                    alt="<?= $bodyBanner['url'] ?>">
+                            </a>
                         </div>
                     <?php endif ?>
                     <!-- End banner-ads Area -->
@@ -149,18 +151,18 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                 <div class="details">
                                     <ul class="tags">
                                         <li>
-                                            <a href="#">
+                                            <a href="<?= url('show-category/' . $popularPosts[0]['cat_id']) ?>">
                                                 <?= $popularPosts[0]['category_name'] ?>
                                             </a>
                                         </li>
                                     </ul>
-                                    <a href="image-post.html">
+                                    <a href="<?= url('show-post/' . $popularPosts[0]['id']) ?>">
                                         <h3><?= $popularPosts[0]['title'] ?></h3>
                                     </a>
                                     <ul class="meta">
-                                        <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[0]['username'] ?></a></li>
-                                        <li><a href="#"><?= jalali_date($popularPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                        <li><a href="#"><?= $popularPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                        <li><span class="lnr lnr-user"></span><?= $popularPosts[0]['username'] ?></li>
+                                        <li><?= jalali_date($popularPosts[0]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                        <li><?= $popularPosts[0]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -177,20 +179,20 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                         </div>
                                         <ul class="tags">
                                             <li>
-                                                <a href="#">
+                                                <a href="<?= url('show-category/' . $popularPosts[1]['cat_id']) ?>">
                                                     <?= $popularPosts[1]['category_name'] ?>
                                                 </a>
                                             </li>
                                         </ul>
                                     </div>
                                     <div class="details">
-                                        <a href="image-post.html">
+                                        <a href="<?= url('show-category/' . $popularPosts[1]['cat_id']) ?>">
                                             <h4><?= $popularPosts[1]['title'] ?></h4>
                                         </a>
                                         <ul class="meta">
-                                            <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[1]['username'] ?></a></li>
-                                            <li><a href="#"><?= jalali_date($popularPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                            <li><a href="#"> <?= $popularPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                            <li><span class="lnr lnr-user"></span><?= $popularPosts[1]['username'] ?></li>
+                                            <li><?= jalali_date($popularPosts[1]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                            <li> <?= $popularPosts[1]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -205,17 +207,21 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                                 alt="<?= $popularPosts[2]['title'] ?>">
                                         </div>
                                         <ul class="tags">
-                                            <li><a href="#"><?= $popularPosts[2]['category_name'] ?></a></li>
+                                            <li>
+                                                <a href="<?= url('show-category/' . $popularPosts[2]['cat_id']) ?>">
+                                                    <?= $popularPosts[2]['category_name'] ?>
+                                                </a>
+                                            </li>
                                         </ul>
                                     </div>
                                     <div class="details">
-                                        <a href="image-post.html">
+                                        <a href="<?= url('show-post/' . $popularPosts[2]['id']) ?>">
                                             <h4><?= $popularPosts[2]['title'] ?></h4>
                                         </a>
                                         <ul class="meta">
-                                            <li><a href="#"><span class="lnr lnr-user"></span><?= $popularPosts[2]['username'] ?></a></li>
-                                            <li><a href="#"><?= jalali_date($popularPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></a></li>
-                                            <li><a href="#"><?= $popularPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></a></li>
+                                            <li><span class="lnr lnr-user"></span><?= $popularPosts[2]['username'] ?></li>
+                                            <li><?= jalali_date($popularPosts[2]['created_at']) ?><span class="lnr lnr-calendar-full"></span></li>
+                                            <li><?= $popularPosts[2]['comments_count'] ?><span class="lnr lnr-bubble"></span></li>
                                         </ul>
                                     </div>
                                 </div>
