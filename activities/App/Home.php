@@ -47,9 +47,9 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        $bodyBanner = $db
-            ->select("SELECT * FROM banners LIMIT 1")
-            ->fetch();
+        [$bodyBanner, $sidebarBanner] = $db
+            ->select("SELECT * FROM banners LIMIT 2")
+            ->fetchAll();
 
         $popularPosts = $db
             ->select(
@@ -63,12 +63,95 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
+        $mostCommentedPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                ORDER BY comments_count DESC
+                LIMIT 4"
+            )->fetchAll();
+
         require_once BASE_PATH . '/template/app/index.php';
     }
 
     public function show($id)
     {
-        dd('hi');
+        $db = new Database;
+
+        $settings = $db
+            ->select('SELECT * FROM settings')
+            ->fetch();
+
+        $menus = $db
+            ->select('SELECT * FROM menus WHERE parent_id IS NULL')
+            ->fetchAll();
+
+        $sidebarBanner = $db
+            ->select("SELECT * FROM banners LIMIT 1")
+            ->fetch();
+
+        $topSelectedPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                WHERE selected=2
+                ORDER BY created_at DESC
+                LIMIT 3"
+            )->fetchAll();
+
+        $popularPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                ORDER BY view DESC
+                LIMIT 3"
+            )->fetchAll();
+
+        $mostCommentedPosts = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                ORDER BY comments_count DESC
+                LIMIT 4"
+            )->fetchAll();
+
+        $post = $db
+            ->select(
+                "SELECT 
+                    posts.*,
+                    (SELECT COUNT(*) FROM comments WHERE post_id=posts.id) comments_count,
+                    (SELECT name FROM categories WHERE id=posts.cat_id) category_name,
+                    (SELECT username FROM users WHERE id=posts.user_id) username
+                FROM posts
+                WHERE id=?",
+                [$id]
+            )->fetch();
+
+        $previousPostId = $db
+            ->select("SELECT id FROM posts WHERE id < ? ORDER BY id DESC LIMIT 1", [$id])
+            ->fetchColumn();
+
+        $nextPostId = $db
+            ->select("SELECT id FROM posts WHERE id > ? ORDER BY id LIMIT 1", [$id])
+            ->fetchColumn();
+
+        require_once BASE_PATH . '/template/app/show.php';
     }
     public function category($cat_id)
     {
