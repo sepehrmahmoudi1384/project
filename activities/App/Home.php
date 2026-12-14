@@ -151,15 +151,32 @@ class Home
             ->select("SELECT id FROM posts WHERE id > ? ORDER BY id LIMIT 1", [$id])
             ->fetchColumn();
 
+        $comments = $db
+            ->select("SELECT 
+                        comments.*,
+                        (SELECT username FROM users WHERE users.id=comments.user_id) username
+                    FROM comments
+                    WHERE post_id=? AND status='approved'", [$id])
+            ->fetchAll();
+
         require_once BASE_PATH . '/template/app/show.php';
     }
     public function category($cat_id)
     {
         dd('hi!!');
     }
-    public function commentStore($request)
+    public function commentStore($request, $postId)
     {
-        dd('hi');
+        if (!empty($_SESSION['user'])) {
+            $db = new Database;
+            $db->insert(
+                'comments',
+                ['user_id', 'post_id', 'comment'],
+                [$_SESSION['user'], $postId, $request['comment']]
+            );
+        }
+        
+        $this->redirectBack();
     }
     protected function redirectBack()
     {

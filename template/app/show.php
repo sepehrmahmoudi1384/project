@@ -52,63 +52,44 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
                                 <div class="container">
                                     <div class="row flex-column">
                                         <h6>نظرات</h6>
-                                        <div class="comment-list">
-                                            <div class="single-comment justify-content-between d-flex">
-                                                <div class="user justify-content-between d-flex">
+                                        <?php foreach ($comments as $comment): ?>
+                                            <div class="comment-list">
+                                                <div class="single-comment justify-content-between d-flex">
+                                                    <div class="user justify-content-between d-flex">
 
-                                                    <div class="desc">
-                                                        <h5><a href="#">نیما کریمی</a></h5>
-                                                        <p class="date mt-3">۱۳۹۹/۲۲/۲۲</p>
-                                                        <p class="comment">
-                                                            عالی بود
-                                                        </p>
+                                                        <div class="desc">
+                                                            <h5><a href="#"><?= $comment['username'] ?></a></h5>
+                                                            <p class="date mt-3"><?= jalali_date($comment['created_at']) ?></p>
+                                                            <p class="comment">
+                                                                <?= $comment['comment'] ?>
+                                                            </p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="comment-list left-padding">
-                                            <div class="single-comment justify-content-between d-flex">
-                                                <div class="user justify-content-between d-flex">
-
-                                                    <div class="desc">
-                                                        <h5><a href="#">نیما کریمی</a></h5>
-                                                        <p class="date mt-3">۱۳۹۹/۲۲/۲۲</p>
-                                                        <p class="comment">
-                                                            عالی بود
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                        <div class="comment-list">
-                                            <div class="single-comment justify-content-between d-flex">
-                                                <div class="user justify-content-between d-flex">
-
-                                                    <div class="desc">
-                                                        <h5><a href="#">نیما کریمی</a></h5>
-                                                        <p class="date mt-3">۱۳۹۹/۲۲/۲۲</p>
-                                                        <p class="comment">
-                                                            عالی بود
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
+                                        <?php endforeach ?>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="comment-form">
-                            <h4>درج نظر جدید</h4>
-                            <form>
-                                <div class="form-group">
-                                    <textarea class="form-control mb-10" rows="5" name="message" placeholder="متن نظر" onfocus="this.placeholder = ''" onblur="this.placeholder = 'متن نظر'" required=""></textarea>
-                                </div>
-                                <a href="#" class="primary-btn text-uppercase">ارسال</a>
-                            </form>
-                        </div>
+
+                        <?php if (!empty($_SESSION['user'])): ?>
+                            <div class="comment-form">
+                                <h4>درج نظر جدید</h4>
+                                <form method="post" action="<?= url('comment-store/' . $post['id']) ?>">
+                                    <div class="form-group">
+                                        <textarea class="form-control mb-10" rows="5" name="comment" placeholder="متن نظر" onfocus="this.placeholder = ''" onblur="this.placeholder = 'متن نظر'" required=""></textarea>
+                                    </div>
+                                    <button type="submit" class="primary-btn text-uppercase">ارسال</button>
+                                </form>
+                            </div>
+                        <?php else: ?>
+                            <?php 
+                                $_SESSION['http_referer'] = currentUrl();
+                            ?>
+                            <p>برای ثبت نظر، ابتدا وارد حساب کاربری خود شوید</p>
+                            <p><a href="<?= url('login') ?>">ورود</a> | <a href="<?= url('register') ?>">ثبت نام</a></p>
+                        <?php endif ?>
                     </div>
                     <!-- End single-post Area -->
                 </div>

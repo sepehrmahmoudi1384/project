@@ -20,7 +20,7 @@ class Auth
         header("Location: " . $_SERVER['HTTP_REFERER']);
         exit;
     }
-    
+
     private function hash(string $password)
     {
         return password_hash($password, PASSWORD_DEFAULT);
@@ -198,7 +198,14 @@ class Auth
             }
 
             $_SESSION['user'] = $user['id'];
-            $this->redirect('admin');
+            $http_referer = str_replace(BASE_URL, '', $_SESSION['http_referer']);
+            unset($_SESSION['http_referer']);
+
+            if (!empty($http_referer)) {
+                $this->redirect($http_referer);
+            } else {
+                $this->redirect('admin');
+            }
         }
     }
 
@@ -221,7 +228,14 @@ class Auth
         }
 
         if ($user['permission'] !== 'admin') {
-            $this->redirect('home');
+            $http_referer = str_replace(BASE_URL, '', $_SESSION['http_referer']);
+            unset($_SESSION['http_referer']);
+
+            if (!empty($http_referer)) {
+                $this->redirect($http_referer);
+            } else {
+                $this->redirect('home');
+            }
         }
     }
 
@@ -231,7 +245,7 @@ class Auth
             unset($_SESSION['user']);
             session_destroy();
         }
-        
+
         $this->redirect('login');
     }
 
@@ -255,12 +269,12 @@ class Auth
 
     public function forgotRequest($request)
     {
-        if(empty($request['email'])){
+        if (empty($request['email'])) {
             flash("forgot_error", "email field is required");
             $this->redirectBack();
-        } 
+        }
 
-        if(!filter_var($request['email'], FILTER_VALIDATE_EMAIL)){
+        if (!filter_var($request['email'], FILTER_VALIDATE_EMAIL)) {
             flash("forgot_error", "email is not in correct format ");
             $this->redirectBack();
         }
@@ -268,14 +282,14 @@ class Auth
         $db = new Database;
         $user = $db
             ->select("SELECT * FROM users WHERE email=?", [$request['email']])
-            ->fetch(); 
+            ->fetch();
 
-        if(!$user){
+        if (!$user) {
             flash("forgot_error", "user with this email not exists");
             $this->redirectBack();
         }
 
-        if($user['is_active'] !== 1){
+        if ($user['is_active'] !== 1) {
             flash("forgot_error", "user is not actived");
             $this->redirectBack();
         }
@@ -284,10 +298,10 @@ class Auth
         $forgotMessage = $this->forgotMessage($user['username'], $randomToken);
         $result = $this->sendMail($request['email'], 'فراموشی کلمه عبور', $forgotMessage);
 
-        if($result){
+        if ($result) {
             $db->update(
-                'users', 
-                $user['id'], 
+                'users',
+                $user['id'],
                 ['forgot_token', 'forgot_token_expire'],
                 [$randomToken, date('Y-m-d H:i:s', strtotime('+15 minutes'))]
             );
@@ -300,16 +314,16 @@ class Auth
 
     public function resetPasswordForm($forgotToken)
     {
-        require_once BASE_PATH . '/template/auth/reset-password.php';        
+        require_once BASE_PATH . '/template/auth/reset-password.php';
     }
 
     public function resetPassword($request, $forgotToken)
     {
-        if(!isset($request['password'])){
+        if (!isset($request['password'])) {
             flash('reset_error', 'password field is required');
             $this->redirectBack();
         }
-        if(strlen($request['password']) < 8){
+        if (strlen($request['password']) < 8) {
             flash('reset_error', 'password field must be at least 8 characters');
             $this->redirectBack();
         }
@@ -318,13 +332,13 @@ class Auth
         $user = $db
             ->select("SELECT * FROM users WHERE forgot_token=?", [$forgotToken])
             ->fetch();
-        
-        if(!$user){
+
+        if (!$user) {
             flash('reset_error', 'user not found');
             $this->redirectBack();
         }
 
-        if($user['forgot_token_expire'] < date('Y-m-d H:i:s')){
+        if ($user['forgot_token_expire'] < date('Y-m-d H:i:s')) {
             flash('reset_error', 'your password reset request is expired');
             $this->redirectBack();
         }
