@@ -6,7 +6,6 @@ use App\Home;
 
 session_start();
 
-//
 // config
 define('DEFAULT_TIMEZONE', 'Iran');
 define('BASE_PATH', __DIR__);
@@ -31,22 +30,18 @@ define('MAIL_PORT', 587);
 define('SENDER_MAIL', 'onlinephp80@gmail.com');
 define('SENDER_NAME', 'سایت خبری');
 
-
-
-
+// set default timezone to Asia/Tehran
 date_default_timezone_set(DEFAULT_TIMEZONE);
-
-// 
-// class autoload
-require_once 'vendor/autoload.php';
-
-//
-// Create tables (run it once)
-// $creator = new \database\CreateDB;
-// $creator->run();
 
 // display errors
 displayError(DISPLAY_ERROR);
+
+// class autoloading
+require_once 'vendor/autoload.php';
+
+//// Create tables (run it once)
+// $creator = new \database\CreateDB;
+// $creator->run();
 
 //
 // helpers
@@ -185,8 +180,7 @@ function uri(
     die;
 }
 
-//
-// reserve addresses
+// routing section
 
 // app
 uri('', 'App\Home', 'index');
