@@ -15,7 +15,8 @@ class Menu extends Admin
                 LEFT JOIN menus parentMenus ON menus.parent_id = parentMenus.id
                 ORDER BY id DESC")
             ->fetchAll();
-        require_once BASE_PATH . '/template/admin/menus/index.php';
+
+        $this->template('admin.menus.index', compact('menus'));
     }
 
     public function create()
@@ -24,7 +25,8 @@ class Menu extends Admin
         $parentMenus = $db
             ->select("SELECT * FROM menus WHERE parent_id IS NULL")
             ->fetchAll();
-        require_once BASE_PATH . '/template/admin/menus/create.php';
+
+        $this->template('admin.menus.create', compact('parentMenus'));
     }
 
     public function store(array $request)
@@ -43,7 +45,7 @@ class Menu extends Admin
             ->select('SELECT * FROM menus WHERE id=?', [$id])
             ->fetch();
 
-        if(!$menu){
+        if (!$menu) {
             $this->redirectBack();
         }
 
@@ -55,14 +57,13 @@ class Menu extends Admin
 
         $parentMenus = array_filter($parentMenus, fn($m) => $m['id'] != $id);
 
-        require_once BASE_PATH . '/template/admin/menus/edit.php';
+        $this->template('admin.menus.edit', compact('parentMenus', 'menu'));
     }
 
     public function update(array $request, int $id)
     {
         $db = new Database;
-        $request = array_filter($request);
-        $db->update("menus", $id, array_keys($request), $request);   
+        $db->update("menus", $id, array_keys($request), $request);
         $this->redirect('admin/menu');
     }
 

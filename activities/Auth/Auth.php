@@ -3,23 +3,12 @@
 namespace Auth;
 
 use database\Database;
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
-use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\{PHPMailer, SMTP, Exception};
+use traits\{Redirect, Template};
 
 class Auth
 {
-    protected function redirect(string $url)
-    {
-        header("Location: " . (trim(BASE_URL, '/ ') . '/' . trim($url, '/ ')));
-        exit;
-    }
-
-    protected function redirectBack()
-    {
-        header("Location: " . $_SERVER['HTTP_REFERER']);
-        exit;
-    }
+    use Redirect, Template;
 
     private function hash(string $password)
     {
@@ -82,7 +71,7 @@ class Auth
 
     public function register()
     {
-        require_once BASE_PATH . '/template/auth/register.php';
+        $this->template('auth.register');
     }
 
     public function registerStore(array $request)
@@ -160,7 +149,7 @@ class Auth
             $this->redirect('admin');
         }
 
-        require_once BASE_PATH . '/template/auth/login.php';
+        $this->template('auth.login');
     }
 
     function checkLogin(array $request)
@@ -251,7 +240,7 @@ class Auth
 
     public function forgot()
     {
-        require_once BASE_PATH . '/template/auth/forgot.php';
+        $this->template('auth.forgot');
     }
 
     public function forgotMessage(
@@ -314,7 +303,7 @@ class Auth
 
     public function resetPasswordForm($forgotToken)
     {
-        require_once BASE_PATH . '/template/auth/reset-password.php';
+        $this->template('auth.reset-password', compact('forgotToken'));
     }
 
     public function resetPassword($request, $forgotToken)

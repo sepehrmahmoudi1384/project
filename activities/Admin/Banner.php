@@ -9,22 +9,28 @@ class Banner extends Admin
     public function index()
     {
         $db = new Database;
-        $banners = $db->select("SELECT * FROM banners ORDER BY id DESC");
-        require_once BASE_PATH . '/template/admin/banners/index.php';
+        
+        $banners = $db
+            ->select("SELECT * FROM banners ORDER BY id DESC")
+            ->fetchAll();
+
+        $this->template('admin.banners.index', compact('banners'));
     }
 
     public function create()
     {
-        require_once BASE_PATH . '/template/admin/banners/create.php';
+        $this->template('admin.banners.create');
     }
 
     public function store(array $request)
     {
         $db = new Database;
         $request['image'] = $this->saveImage($request['image'], 'banner-image');
+
         if ($request['image']) {
             $db->insert('banners', array_keys($request), $request);
         }
+
         $this->redirect('admin/banner');
     }
 
@@ -39,7 +45,7 @@ class Banner extends Admin
             $this->redirect('admin/banner');
         }
 
-        require_once BASE_PATH . '/template/admin/banners/edit.php';
+        $this->template('admin.banners.edit', compact('banner'));
     }
 
     public function update(array $request, int $id)

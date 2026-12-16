@@ -29,6 +29,9 @@ class ComposerStaticInitb7e75af8cce1b9c2eb429c26ca14a02c
         'Parsidev\\Jalali\\jDateTime' => __DIR__ . '/../..' . '/lib/Parsidev/Jalali/jDateTime.php',
         'database\\CreateDB' => __DIR__ . '/../..' . '/database/CreateDB.php',
         'database\\Database' => __DIR__ . '/../..' . '/database/Database.php',
+        'traits\\ImageUpload' => __DIR__ . '/../..' . '/traits/ImageUpload.php',
+        'traits\\Redirect' => __DIR__ . '/../..' . '/traits/Redirect.php',
+        'traits\\Template' => __DIR__ . '/../..' . '/traits/Template.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

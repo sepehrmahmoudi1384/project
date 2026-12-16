@@ -19,7 +19,7 @@ class Post extends Admin
             )
             ->fetchAll();
 
-        require_once BASE_PATH . '/template/admin/posts/index.php';
+        $this->template('admin.posts.index', compact('posts'));
     }
 
     public function create()
@@ -29,7 +29,7 @@ class Post extends Admin
             ->select("SELECT * FROM categories")
             ->fetchAll();
 
-        require_once BASE_PATH . '/template/admin/posts/create.php';
+        $this->template('admin.posts.create', compact('categories'));
     }
 
     public function store(array $request)
@@ -119,7 +119,8 @@ class Post extends Admin
         if (!$post) {
             $this->redirect('admin/post');
         }
-        require_once BASE_PATH . '/template/admin/posts/edit.php';
+
+        $this->template('admin.posts.edit', compact('categories', 'post'));
     }
 
     public function update($request, $id)

@@ -28,7 +28,10 @@ class Comment extends Admin
                 ORDER BY id DESC')
             ->fetchAll();
 
-        require_once BASE_PATH . '/template/admin/comments/index.php';
+        $this->template(
+            'admin.comments.index',
+            compact('unseenComments', 'comments')
+        );
     }
 
     public function changeStatus(int $id)

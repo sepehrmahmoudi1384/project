@@ -10,7 +10,7 @@ class User extends Admin
     {
         $db = new Database;
         $users = $db->select("SELECT * FROM users ORDER BY id DESC");
-        require_once BASE_PATH . '/template/admin/users/index.php';
+        $this->template('admin.users.index', compact('users'));
     }
 
     public function edit(int $id)
@@ -24,7 +24,7 @@ class User extends Admin
             $this->redirect('admin/category');
         }
 
-        require_once BASE_PATH . '/template/admin/users/edit.php';
+        $this->template('admin.users.edit', compact('user'));
     }
 
     public function update(array $request, int $id)

@@ -18,7 +18,7 @@ class Settings extends Admin
             $this->redirect('admin/settings/edit');
         }
 
-        require_once BASE_PATH . '/template/admin/settings/index.php';
+        $this->template('admin.settings.index', compact('settings'));
     }
 
     public function edit()
@@ -35,7 +35,7 @@ class Settings extends Admin
             $edit_mode = false;
         }
 
-        require_once BASE_PATH . '/template/admin/settings/edit.php';
+        $this->template('admin.settings.edit', compact('settings', 'edit_mode'));
     }
 
     public function update(array $request)

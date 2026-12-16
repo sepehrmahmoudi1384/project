@@ -28,4 +28,7 @@ return array(
     'Parsidev\\Jalali\\jDateTime' => $baseDir . '/lib/Parsidev/Jalali/jDateTime.php',
     'database\\CreateDB' => $baseDir . '/database/CreateDB.php',
     'database\\Database' => $baseDir . '/database/Database.php',
+    'traits\\ImageUpload' => $baseDir . '/traits/ImageUpload.php',
+    'traits\\Redirect' => $baseDir . '/traits/Redirect.php',
+    'traits\\Template' => $baseDir . '/traits/Template.php',
 );

@@ -10,12 +10,12 @@ class Category extends Admin
     {
         $db = new Database;
         $categories = $db->select("SELECT * FROM categories ORDER BY id DESC");
-        require_once BASE_PATH . '/template/admin/categories/index.php';
+        $this->template('admin.categories.index', compact('categories'));
     }
 
     public function create()
     {
-        require_once BASE_PATH . '/template/admin/categories/create.php';
+        $this->template('admin.categories.create');
     }
 
     public function store(array $request)
@@ -36,7 +36,7 @@ class Category extends Admin
             $this->redirect('admin/category');
         }
 
-        require_once BASE_PATH . '/template/admin/categories/edit.php';
+        $this->template('admin.categories.edit', compact('category'));        
     }
 
     public function update(array $request, int $id)

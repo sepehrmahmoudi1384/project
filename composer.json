@@ -1,6 +1,7 @@
 {
     "autoload": {
         "classmap": [
+            "traits",
             "database",
             "activities/Admin",
             "activities/Auth",

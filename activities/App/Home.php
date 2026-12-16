@@ -3,9 +3,13 @@
 namespace App;
 
 use database\Database;
+use traits\Redirect;
+use traits\Template;
 
 class Home
 {
+    use Redirect, Template;
+
     public function index()
     {
         $db = new Database;
@@ -75,7 +79,20 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        require_once BASE_PATH . '/template/app/index.php';
+        $this->template(
+            'app.index',
+            compact(
+                'settings',
+                'menus',
+                'topSelectedPosts',
+                'breakingNews',
+                'latestPosts',
+                'bodyBanner',
+                'sidebarBanner',
+                'popularPosts',
+                'mostCommentedPosts'
+            )
+        );
     }
 
     public function show($id)
@@ -159,7 +176,21 @@ class Home
                     WHERE post_id=? AND status='approved'", [$id])
             ->fetchAll();
 
-        require_once BASE_PATH . '/template/app/show.php';
+        $this->template(
+            'app.show',
+            compact(
+                'settings',
+                'menus',
+                'topSelectedPosts',
+                'sidebarBanner',
+                'popularPosts',
+                'mostCommentedPosts',
+                'post',
+                'previousPostId',
+                'nextPostId',
+                'comments'
+            )
+        );
     }
 
     public function category($id)
@@ -235,10 +266,25 @@ class Home
                 FROM posts
                 WHERE cat_id=?
                 ORDER BY created_at DESC
-                LIMIT 6", [$id]
+                LIMIT 6",
+                [$id]
             )->fetchAll();
 
-        require_once BASE_PATH . '/template/app/category.php';
+        $this->template(
+            'app.category',
+            compact(
+                'settings',
+                'menus',
+                'topSelectedPosts',
+                'breakingNews',
+                'bodyBanner',
+                'sidebarBanner',
+                'popularPosts',
+                'mostCommentedPosts',
+                'categoryPosts',
+                'category'
+            )
+        );
     }
 
     public function commentStore($request, $postId)
@@ -253,17 +299,5 @@ class Home
         }
 
         $this->redirectBack();
-    }
-
-    private function redirectBack()
-    {
-        header('Location: ' . $_SERVER['HTTP_REFERER']);
-        exit;
-    }
-
-    private function redirect($link)
-    {
-        header('Location: ' . url($link));
-        exit;
     }
 }

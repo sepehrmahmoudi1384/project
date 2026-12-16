@@ -54,14 +54,30 @@ class Dashboard extends Admin
                     GROUP BY post_id
                     ORDER BY comment_count DESC
                     LIMIT 5")
-        ->fetchAll();
+            ->fetchAll();
 
         $lastComments = $db
             ->select("SELECT c.id comment_id, u.username, c.comment, c.status
                     FROM comments c JOIN users u ON c.user_id=u.id
                     LIMIT 5")
             ->fetchAll();
-        
-        require_once BASE_PATH . '/template/admin/dashboard/index.php';
+
+        $this->template(
+            'admin.dashboard.index',
+            compact(
+                'categoryCount',
+                'userCount',
+                'adminCount',
+                'totalUserCount',
+                'postCount',
+                'postViews',
+                'commentCount',
+                'unseenComment',
+                'approvedComment',
+                'mostViewedPosts',
+                'mostCommentedPosts',
+                'lastComments'
+            )
+        );
     }
 }
