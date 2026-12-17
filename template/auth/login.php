@@ -2,8 +2,8 @@
 <html lang="en">
 
 <?php
-$title = 'Login';
-require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
+$title = "Login";
+$this->template('auth.layouts.head-tag', compact('title'));
 ?>
 
 <body>
@@ -80,7 +80,7 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
 
 
     <?php
-    require_once BASE_PATH . '/template/auth/layouts/scripts.php';
+    $this->template('auth.layouts.scripts');
     ?>
 </body>
 

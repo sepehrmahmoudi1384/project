@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . '/template/admin/layouts/header.php';
+$this->include('admin.layouts.header');
 ?>
 
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -56,5 +56,5 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
 
 
 <?php
-require_once BASE_PATH . '/template/admin/layouts/header.php';
+$this->include('admin.layouts.footer');
 ?>

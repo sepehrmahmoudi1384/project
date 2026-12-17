@@ -1,7 +1,6 @@
 <?php
-require_once BASE_PATH . '/template/admin/layouts/header.php';
+$this->include('admin.layouts.header');
 ?>
-
 
 <section class="pt-3 pb-1 mb-2 border-bottom">
     <h1 class="h5">Edit Menu</h1>
@@ -43,5 +42,5 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
 </section>
 
 <?php
-require_once BASE_PATH . '/template/admin/layouts/footer.php';
+$this->include('admin.layouts.footer');
 ?>

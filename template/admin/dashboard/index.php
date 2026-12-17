@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . '/template/admin/layouts/header.php';
+$this->include('admin.layouts.header');
 ?>
 
 <div class="row mt-3">
@@ -176,5 +176,5 @@ require_once BASE_PATH . '/template/admin/layouts/header.php';
 </div>
 
 <?php
-require_once BASE_PATH . '/template/admin/layouts/footer.php';
+$this->include('admin.layouts.footer');
 ?>

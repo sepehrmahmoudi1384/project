@@ -1,5 +1,5 @@
 <?php
-require_once BASE_PATH . '/template/app/layouts/header.php';
+$this->template('app.layouts.header', compact('settings', 'menus'));
 ?>
 
 <div class="site-main-container">
@@ -103,5 +103,5 @@ require_once BASE_PATH . '/template/app/layouts/header.php';
 </div>
 
 <?php
-require_once BASE_PATH . '/template/app/layouts/footer.php';
+$this->template('app.layouts.footer');
 ?>
