@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<?php 
+<?php
 $title = 'Forgot Password';
-require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
+$this->template('auth.layouts.head-tag', compact('title'));
 ?>
 
 <body>
@@ -57,8 +57,8 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
         </div>
     </div>
 
-    <?php 
-    require_once BASE_PATH . '/template/auth/layouts/scripts.php';
+    <?php
+    $this->template('auth.layouts.scripts');
     ?>
 </body>
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<?php 
+<?php
 $title = 'Reset Password';
-require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
+$this->template('auth.layouts.head-tag', compact('title'));
 ?>
 
 <body>
@@ -11,7 +11,7 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
     <div class="limiter">
         <div class="container-login100">
             <div class="wrap-login100">
-            <div class="login100-pic js-tilt" data-tilt>
+                <div class="login100-pic js-tilt" data-tilt>
                     <img src="<?= asset('public/auth/assets/images/img-01.png') ?>" alt="IMG">
                 </div>
 
@@ -69,8 +69,8 @@ require_once BASE_PATH . '/template/auth/layouts/head-tag.php';
 
 
 
-    <?php 
-    require_once BASE_PATH . '/template/auth/layouts/scripts.php';
+    <?php
+    $this->template('auth.layouts.scripts');
     ?>
 </body>
 
