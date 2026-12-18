@@ -2,53 +2,49 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Dashboard extends Admin
 {
     public function index()
     {
-        $db = new Database;
-
-        $categoryCount = $db
+        $categoryCount = $this->db
             ->select("SELECT COUNT(*) FROM categories")
             ->fetchColumn();
 
-        $userCount = $db
+        $userCount = $this->db
             ->select("SELECT COUNT(*) FROM users WHERE permission='user'")
             ->fetchColumn();
 
-        $adminCount = $db
+        $adminCount = $this->db
             ->select("SELECT COUNT(*) FROM users WHERE permission='admin'")
             ->fetchColumn();
 
         $totalUserCount = $userCount + $adminCount;
 
-        $postCount = $db
+        $postCount = $this->db
             ->select("SELECT COUNT(*) FROM posts")
             ->fetchColumn();
 
-        $postViews = $db
+        $postViews = $this->db
             ->select("SELECT SUM(view) FROM posts")
             ->fetchColumn() ?? 0;
 
-        $commentCount = $db
+        $commentCount = $this->db
             ->select("SELECT COUNT(*) FROM comments")
             ->fetchColumn();
 
-        $unseenComment = $db
+        $unseenComment = $this->db
             ->select("SELECT COUNT(*) FROM comments WHERE status='unseen'")
             ->fetchColumn();
 
-        $approvedComment = $db
+        $approvedComment = $this->db
             ->select("SELECT COUNT(*) FROM comments WHERE status='approved'")
             ->fetchColumn();
 
-        $mostViewedPosts = $db
+        $mostViewedPosts = $this->db
             ->select("SELECT * FROM posts ORDER BY view DESC LIMIT 5")
             ->fetchAll();
 
-        $mostCommentedPosts = $db
+        $mostCommentedPosts = $this->db
             ->select("SELECT p.id post_id, p.title post_title, COUNT(post_id) comment_count 
                     FROM posts p LEFT JOIN comments c ON p.id=c.post_id
                     GROUP BY post_id
@@ -56,7 +52,7 @@ class Dashboard extends Admin
                     LIMIT 5")
             ->fetchAll();
 
-        $lastComments = $db
+        $lastComments = $this->db
             ->select("SELECT c.id comment_id, u.username, c.comment, c.status
                     FROM comments c JOIN users u ON c.user_id=u.id
                     LIMIT 5")

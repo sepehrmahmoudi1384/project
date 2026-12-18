@@ -1,9 +1,5 @@
 <?php
 
-use Admin\Admin;
-use Auth\Auth;
-use App\Home;
-
 session_start();
 
 // config
@@ -42,6 +38,10 @@ require_once 'vendor/autoload.php';
 //// Create tables (run it once)
 // $creator = new \database\CreateDB;
 // $creator->run();
+
+
+// Container class for register dependencies
+$container = new Container;
 
 //
 // helpers
@@ -175,7 +175,9 @@ function uri(
         $parameters = array_merge([$request], $parameters);
     }
 
-    $object = new $class;
+    global $container;
+    $container->register($class);
+    $object = $container->create($class);
     call_user_func_array([$object, $method], $parameters);
     die;
 }

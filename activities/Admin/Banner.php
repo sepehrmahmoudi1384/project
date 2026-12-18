@@ -2,15 +2,11 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Banner extends Admin
 {
     public function index()
     {
-        $db = new Database;
-        
-        $banners = $db
+        $banners = $this->db
             ->select("SELECT * FROM banners ORDER BY id DESC")
             ->fetchAll();
 
@@ -24,11 +20,10 @@ class Banner extends Admin
 
     public function store(array $request)
     {
-        $db = new Database;
         $request['image'] = $this->saveImage($request['image'], 'banner-image');
 
         if ($request['image']) {
-            $db->insert('banners', array_keys($request), $request);
+            $this->db->insert('banners', array_keys($request), $request);
         }
 
         $this->redirect('admin/banner');
@@ -36,8 +31,7 @@ class Banner extends Admin
 
     public function edit(int $id)
     {
-        $db = new Database;
-        $banner = $db
+        $banner = $this->db
             ->select("SELECT * FROM banners WHERE id=?", [$id])
             ->fetch();
 
@@ -50,9 +44,8 @@ class Banner extends Admin
 
     public function update(array $request, int $id)
     {
-        $db = new Database;
         if ($request['image']['tmp_name']) {
-            $banner = $db
+            $banner = $this->db
                 ->select('SELECT * FROM banners WHERE id=?', [$id])
                 ->fetch();
             $request['image'] = $this->saveImage($request['image'], 'banner-image');
@@ -60,20 +53,19 @@ class Banner extends Admin
         } else {
             unset($request['image']);
         }
-        $db->update("banners", $id, array_keys($request), $request);
+        $this->db->update("banners", $id, array_keys($request), $request);
         $this->redirect('admin/banner');
     }
 
     public function delete(int $id)
     {
-        $db = new Database;
-        $banner = $db
+        $banner = $this->db
             ->select("SELECT * FROM banners WHERE id=?", [$id])
             ->fetch();
 
         if ($banner) {
             $this->removeImage($banner['image']);
-            $db->delete('banners', $id);
+            $this->db->delete('banners', $id);
         }
 
         $this->redirectBack();

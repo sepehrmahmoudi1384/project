@@ -2,7 +2,7 @@
 
 class Container
 {
-    private array $dependencyTable = [];
+    public array $dependencyTable = [];
 
     public function register(string $className)
     {
@@ -29,11 +29,6 @@ class Container
             }
 
             $parameterTypeName = $parameterType->getName();
-
-            if(in_array($parameterTypeName, array_keys($this->dependencyTable))){
-                echo 'Error: circular dependency detected!';
-                exit;
-            }
 
             $this->dependencyTable[$className][] = $parameterTypeName;
             $this->register($parameterTypeName);

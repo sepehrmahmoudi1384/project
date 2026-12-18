@@ -2,25 +2,22 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Comment extends Admin
 {
     public function index()
     {
-        $db = new Database;
 
-        $unseenComments = $db
+        $unseenComments = $this->db
             ->select("SELECT * FROM comments WHERE status = 'unseen'")
             ->fetchAll();
 
         foreach ($unseenComments as $comment) {
             if ($comment['status'] === 'unseen') {
-                $db->update('comments', $comment['id'], ['status'], ['seen']);
+                $this->db->update('comments', $comment['id'], ['status'], ['seen']);
             }
         }
 
-        $comments = $db
+        $comments = $this->db
             ->select('SELECT c.*, u.username, p.title post_title 
                 FROM comments c
                 JOIN users u ON c.user_id = u.id
@@ -36,8 +33,7 @@ class Comment extends Admin
 
     public function changeStatus(int $id)
     {
-        $db = new Database;
-        $commment = $db
+        $commment = $this->db
             ->select("SELECT * FROM comments WHERE id = ?", [$id])
             ->fetch();
 
@@ -46,9 +42,9 @@ class Comment extends Admin
         }
 
         if ($commment['status'] === 'seen') {
-            $db->update('comments', $id, ['status'], ['approved']);
+            $this->db->update('comments', $id, ['status'], ['approved']);
         } elseif ($commment['status'] === 'approved') {
-            $db->update('comments', $id, ['status'], ['seen']);
+            $this->db->update('comments', $id, ['status'], ['seen']);
         }
 
         $this->redirectBack();

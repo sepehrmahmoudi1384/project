@@ -2,14 +2,11 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Post extends Admin
 {
     public function index()
     {
-        $db = new Database;
-        $posts = $db
+        $posts = $this->db
             ->select(
                 "SELECT p.*, u.username, c.name category_name
                 FROM posts p 
@@ -24,8 +21,7 @@ class Post extends Admin
 
     public function create()
     {
-        $db = new Database;
-        $categories = $db
+        $categories = $this->db
             ->select("SELECT * FROM categories")
             ->fetchAll();
 
@@ -36,13 +32,12 @@ class Post extends Admin
     {
         $realTimestamp = intval(substr($request['published_at'], 0, -3));
         $request['published_at'] = date('Y-m-d H:i:s', $realTimestamp);
-        $db = new Database;
         if ($request['cat_id']) {
             $request['image'] = $this->saveImage($request['image'], 'post-image');
 
             if ($request['image']) {
                 $request['user_id'] = $_SESSION['user'];
-                $db->insert('posts', array_keys($request), $request);
+                $this->db->insert('posts', array_keys($request), $request);
                 $this->redirect('admin/post');
             } else {
                 $this->redirect('admin/post');
@@ -54,22 +49,20 @@ class Post extends Admin
 
     public function delete(int $id)
     {
-        $db = new Database;
-        $post = $db
+        $post = $this->db
             ->select('SELECT * FROM posts WHERE id=?', [$id])
             ->fetch();
 
         if ($post) {
             $this->removeImage($post['image']);
-            $db->delete('posts', $id);
+            $this->db->delete('posts', $id);
         }
         $this->redirectBack();
     }
 
     public function selected(int $id)
     {
-        $db = new Database;
-        $post = $db
+        $post = $this->db
             ->select('SELECT * FROM posts WHERE id=?', [$id])
             ->fetch();
 
@@ -78,9 +71,9 @@ class Post extends Admin
         }
 
         if ($post['selected'] == 2) {
-            $db->update('posts', $id, ['selected'], [1]);
+            $this->db->update('posts', $id, ['selected'], [1]);
         } else {
-            $db->update('posts', $id, ['selected'], [2]);
+            $this->db->update('posts', $id, ['selected'], [2]);
         }
 
         $this->redirectBack();
@@ -88,8 +81,7 @@ class Post extends Admin
 
     public function breakingNews(int $id)
     {
-        $db = new Database;
-        $post = $db
+        $post = $this->db
             ->select('SELECT * FROM posts WHERE id=?', [$id])
             ->fetch();
 
@@ -98,9 +90,9 @@ class Post extends Admin
         }
 
         if ($post['breaking_news'] == 2) {
-            $db->update('posts', $id, ['breaking_news'], [1]);
+            $this->db->update('posts', $id, ['breaking_news'], [1]);
         } else {
-            $db->update('posts', $id, ['breaking_news'], [2]);
+            $this->db->update('posts', $id, ['breaking_news'], [2]);
         }
 
         $this->redirectBack();
@@ -108,11 +100,10 @@ class Post extends Admin
 
     public function edit($id)
     {
-        $db = new Database;
-        $post = $db
+        $post = $this->db
             ->select("SELECT * FROM posts WHERE id = ?", [$id])
             ->fetch();
-        $categories = $db
+        $categories = $this->db
             ->select("SELECT * FROM categories")
             ->fetchAll();
 
@@ -127,11 +118,10 @@ class Post extends Admin
     {
         $realTimestamp = intval(substr($request['published_at'], 0, -3));
         $request['published_at'] = date('Y-m-d H:i:s', $realTimestamp);
-        $db = new Database;
         if ($request['cat_id']) {
 
             if ($request['image']['tmp_name'] != null) {
-                $post = $db->select("SELECT * FROM posts WHERE id=?", [$id])->fetch();
+                $post = $this->db->select("SELECT * FROM posts WHERE id=?", [$id])->fetch();
                 $this->removeImage($post['image']);
                 $request['image'] = $this->saveImage($request['image'], 'post-image');
             } else {
@@ -139,7 +129,7 @@ class Post extends Admin
             }
 
             $request = array_merge($request, ['user_id' => 1]);
-            $db->update('posts', $id, array_keys($request), $request);
+            $this->db->update('posts', $id, array_keys($request), $request);
             $this->redirect('admin/post');
         } else {
             $this->redirect('admin/post');

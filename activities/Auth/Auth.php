@@ -10,6 +10,10 @@ class Auth
 {
     use Redirect, Template;
 
+    public function __construct(private Database $db)
+    {
+    }
+
     private function hash(string $password)
     {
         return password_hash($password, PASSWORD_DEFAULT);
@@ -91,8 +95,7 @@ class Auth
             $this->redirectBack();
         } else {
             // check if user not exists before
-            $db = new Database;
-            $user = $db
+            $user = $this->db
                 ->select(
                     'SELECT * FROM users WHERE email=?',
                     [$request['email']]
@@ -116,7 +119,7 @@ class Auth
             if ($result) {
                 $request['verify_token'] = $randomToken;
                 $request['password'] = $this->hash($request['password']);
-                $db->insert('users', array_keys($request), $request);
+                $this->db->insert('users', array_keys($request), $request);
                 $this->redirect('login');
             } else {
                 flash('register_error', "cannot send activation email");
@@ -127,8 +130,7 @@ class Auth
 
     function activation(string $verifyToken)
     {
-        $db = new Database;
-        $user = $db
+        $user = $this->db
             ->select(
                 "SELECT * FROM users WHERE verify_token=? AND is_active = 0",
                 [$verifyToken]
@@ -139,7 +141,7 @@ class Auth
             $this->redirect('login');
         }
 
-        $db->update('users', $user['id'], ['is_active'], [1]);
+        $this->db->update('users', $user['id'], ['is_active'], [1]);
         $this->redirect('login');
     }
 
@@ -161,8 +163,7 @@ class Auth
             flash('login_error', 'all fields are required');
             $this->redirectBack();
         } else {
-            $db = new Database;
-            $user = $db
+            $user = $this->db
                 ->select(
                     "SELECT * FROM users WHERE email=?",
                     [$request['email']]
@@ -204,8 +205,7 @@ class Auth
             $this->redirect('home');
         }
 
-        $db = new Database;
-        $user = $db
+        $user = $this->db
             ->select(
                 "SELECT * FROM users WHERE id=?",
                 [$_SESSION['user']]
@@ -268,8 +268,7 @@ class Auth
             $this->redirectBack();
         }
 
-        $db = new Database;
-        $user = $db
+        $user = $this->db
             ->select("SELECT * FROM users WHERE email=?", [$request['email']])
             ->fetch();
 
@@ -288,7 +287,7 @@ class Auth
         $result = $this->sendMail($request['email'], 'فراموشی کلمه عبور', $forgotMessage);
 
         if ($result) {
-            $db->update(
+            $this->db->update(
                 'users',
                 $user['id'],
                 ['forgot_token', 'forgot_token_expire'],
@@ -317,8 +316,7 @@ class Auth
             $this->redirectBack();
         }
 
-        $db = new Database;
-        $user = $db
+        $user = $this->db
             ->select("SELECT * FROM users WHERE forgot_token=?", [$forgotToken])
             ->fetch();
 
@@ -332,7 +330,7 @@ class Auth
             $this->redirectBack();
         }
 
-        $db->update(
+        $this->db->update(
             'users',
             $user['id'],
             ['password'],

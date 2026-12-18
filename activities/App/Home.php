@@ -10,19 +10,19 @@ class Home
 {
     use Redirect, Template;
 
+    public function __construct(private Database $db) {}
+
     public function index()
     {
-        $db = new Database;
-
-        $settings = $db
+        $settings = $this->db
             ->select('SELECT * FROM settings')
             ->fetch();
 
-        $menus = $db
+        $menus = $this->db
             ->select('SELECT * FROM menus WHERE parent_id IS NULL')
             ->fetchAll();
 
-        $topSelectedPosts = $db
+        $topSelectedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -35,11 +35,11 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $breakingNews = $db
+        $breakingNews = $this->db
             ->select("SELECT * FROM posts WHERE breaking_news=2 ORDER BY created_at LIMIT 1")
             ->fetch();
 
-        $latestPosts = $db
+        $latestPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -51,21 +51,21 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        $twoBanners = $db
+        $twoBanners = $this->db
             ->select("SELECT * FROM banners LIMIT 2")
             ->fetchAll();
 
         $bodyBanner = null;
-        
-        if(!empty($twoBanners[0])) 
+
+        if (!empty($twoBanners[0]))
             $bodyBanner = $twoBanners[0];
-        
+
         $sidebarBanner = null;
-        
-        if(!empty($twoBanners[1])) 
+
+        if (!empty($twoBanners[1]))
             $sidebarBanner = $twoBanners[1];
 
-        $popularPosts = $db
+        $popularPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -77,7 +77,7 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $mostCommentedPosts = $db
+        $mostCommentedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -107,21 +107,19 @@ class Home
 
     public function show($id)
     {
-        $db = new Database;
-
-        $settings = $db
+        $settings = $this->db
             ->select('SELECT * FROM settings')
             ->fetch();
 
-        $menus = $db
+        $menus = $this->db
             ->select('SELECT * FROM menus WHERE parent_id IS NULL')
             ->fetchAll();
 
-        $sidebarBanner = $db
+        $sidebarBanner = $this->db
             ->select("SELECT * FROM banners LIMIT 1")
             ->fetch();
 
-        $topSelectedPosts = $db
+        $topSelectedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -134,7 +132,7 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $popularPosts = $db
+        $popularPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -146,7 +144,7 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $mostCommentedPosts = $db
+        $mostCommentedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -158,7 +156,7 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        $post = $db
+        $post = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -170,15 +168,15 @@ class Home
                 [$id]
             )->fetch();
 
-        $previousPostId = $db
+        $previousPostId = $this->db
             ->select("SELECT id FROM posts WHERE id < ? ORDER BY id DESC LIMIT 1", [$id])
             ->fetchColumn();
 
-        $nextPostId = $db
+        $nextPostId = $this->db
             ->select("SELECT id FROM posts WHERE id > ? ORDER BY id LIMIT 1", [$id])
             ->fetchColumn();
 
-        $comments = $db
+        $comments = $this->db
             ->select("SELECT 
                         comments.*,
                         (SELECT username FROM users WHERE users.id=comments.user_id) username
@@ -205,27 +203,37 @@ class Home
 
     public function category($id)
     {
-        $db = new Database;
-        $category = $db
+        $category = $this->db
             ->select("SELECT * FROM categories WHERE id=?", [$id])
             ->fetch();
 
         if (!$category)
             $this->redirect('home');
 
-        $settings = $db
+        $settings = $this->db
             ->select('SELECT * FROM settings')
             ->fetch();
 
-        $menus = $db
+        $menus = $this->db
             ->select('SELECT * FROM menus WHERE parent_id IS NULL')
             ->fetchAll();
 
-        [$bodyBanner, $sidebarBanner] = $db
+        $twoBanners = $this->db
             ->select("SELECT * FROM banners LIMIT 2")
             ->fetchAll();
 
-        $topSelectedPosts = $db
+        $bodyBanner = null;
+
+        if (!empty($twoBanners[0]))
+            $bodyBanner = $twoBanners[0];
+
+        $sidebarBanner = null;
+
+        if (!empty($twoBanners[1]))
+            $sidebarBanner = $twoBanners[1];
+
+        
+        $topSelectedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -238,7 +246,7 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $popularPosts = $db
+        $popularPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -250,7 +258,7 @@ class Home
                 LIMIT 3"
             )->fetchAll();
 
-        $mostCommentedPosts = $db
+        $mostCommentedPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -262,11 +270,11 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        $breakingNews = $db
+        $breakingNews = $this->db
             ->select("SELECT * FROM posts WHERE breaking_news=2 ORDER BY created_at LIMIT 1")
             ->fetch();
 
-        $categoryPosts = $db
+        $categoryPosts = $this->db
             ->select(
                 "SELECT 
                     posts.*,
@@ -300,8 +308,7 @@ class Home
     public function commentStore($request, $postId)
     {
         if (!empty($_SESSION['user'])) {
-            $db = new Database;
-            $db->insert(
+            $this->db->insert(
                 'comments',
                 ['user_id', 'post_id', 'comment'],
                 [$_SESSION['user'], $postId, $request['comment']]

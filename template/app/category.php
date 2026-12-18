@@ -43,7 +43,7 @@ $this->template('app.layouts.header', compact('settings', 'menus'));
                                     </div>
                                     <ul class="tags">
                                         <li>
-                                            <a href="#">
+                                            <a href="<?= url('show-category/' . $category['id']) ?>">
                                                 <?= $post['category_name'] ?>
                                             </a>
                                         </li>
@@ -90,7 +90,7 @@ $this->template('app.layouts.header', compact('settings', 'menus'));
                                 <div class="details">
                                     <ul class="tags">
                                         <li>
-                                            <a href="#">
+                                            <a href="<?= url('show-category/' . $category['id']) ?>">
                                                 <?= $popularPosts[0]['category_name'] ?>
                                             </a>
                                         </li>
@@ -118,7 +118,7 @@ $this->template('app.layouts.header', compact('settings', 'menus'));
                                         </div>
                                         <ul class="tags">
                                             <li>
-                                                <a href="#">
+                                                <a href="<?= url('show-category/' . $category['id']) ?>">
                                                     <?= $popularPosts[1]['category_name'] ?>
                                                 </a>
                                             </li>

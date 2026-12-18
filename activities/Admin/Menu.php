@@ -2,14 +2,11 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Menu extends Admin
 {
     public function index()
     {
-        $db = new Database;
-        $menus = $db
+        $menus = $this->db
             ->select("SELECT menus.*, parentMenus.name parent_name
                 FROM menus
                 LEFT JOIN menus parentMenus ON menus.parent_id = parentMenus.id
@@ -21,8 +18,7 @@ class Menu extends Admin
 
     public function create()
     {
-        $db = new Database;
-        $parentMenus = $db
+        $parentMenus = $this->db
             ->select("SELECT * FROM menus WHERE parent_id IS NULL")
             ->fetchAll();
 
@@ -31,17 +27,15 @@ class Menu extends Admin
 
     public function store(array $request)
     {
-        $db = new Database;
         $request = array_filter($request);
-        $db->insert('menus', array_keys($request), $request);
+        $this->db->insert('menus', array_keys($request), $request);
         $this->redirect('admin/menu');
     }
 
     public function edit(int $id)
     {
-        $db = new Database;
 
-        $menu = $db
+        $menu = $this->db
             ->select('SELECT * FROM menus WHERE id=?', [$id])
             ->fetch();
 
@@ -49,7 +43,7 @@ class Menu extends Admin
             $this->redirectBack();
         }
 
-        $parentMenus = $db
+        $parentMenus = $this->db
             ->select("SELECT * 
                 FROM menus 
                 WHERE parent_id IS NULL")
@@ -62,15 +56,13 @@ class Menu extends Admin
 
     public function update(array $request, int $id)
     {
-        $db = new Database;
-        $db->update("menus", $id, array_keys($request), $request);
+        $this->db->update("menus", $id, array_keys($request), $request);
         $this->redirect('admin/menu');
     }
 
     public function delete(int $id)
     {
-        $db = new Database;
-        $db->delete('menus', $id);
+        $this->db->delete('menus', $id);
         $this->redirect('admin/menu');
     }
 }

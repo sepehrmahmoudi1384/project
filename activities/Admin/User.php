@@ -2,21 +2,17 @@
 
 namespace Admin;
 
-use database\Database;
-
 class User extends Admin
 {
     public function index()
     {
-        $db = new Database;
-        $users = $db->select("SELECT * FROM users ORDER BY id DESC");
+        $users = $this->db->select("SELECT * FROM users ORDER BY id DESC");
         $this->template('admin.users.index', compact('users'));
     }
 
     public function edit(int $id)
     {
-        $db = new Database;
-        $user = $db
+        $user = $this->db
             ->select("SELECT * FROM users WHERE id=?", [$id])
             ->fetch();
 
@@ -35,15 +31,13 @@ class User extends Admin
             fn($key) => in_array($key, $allowedFields),
             ARRAY_FILTER_USE_KEY
         );
-        $db = new Database;
-        $db->update("users", $id, array_keys($request), $request);
+        $this->db->update("users", $id, array_keys($request), $request);
         $this->redirect('admin/user');
     }
 
     public function permission(int $id)
     {
-        $db = new Database;
-        $post = $db
+        $post = $this->db
             ->select("SELECT * FROM users WHERE id=?", [$id])
             ->fetch();
 
@@ -52,9 +46,9 @@ class User extends Admin
         }
 
         if ($post['permission'] === 'user') {
-            $db->update('users', $id, ['permission'], ['admin']);
+            $this->db->update('users', $id, ['permission'], ['admin']);
         } elseif ($post['permission'] === 'admin') {
-            $db->update('users', $id, ['permission'], ['user']);
+            $this->db->update('users', $id, ['permission'], ['user']);
         }
 
         $this->redirectBack();
@@ -62,8 +56,7 @@ class User extends Admin
 
     public function delete($id)
     {
-        $db = new Database;
-        $db->delete('users', $id);
+        $this->db->delete('users', $id);
         $this->redirect('admin/category');
     }
 }

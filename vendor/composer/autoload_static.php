@@ -19,6 +19,7 @@ class ComposerStaticInitb7e75af8cce1b9c2eb429c26ca14a02c
         'App\\Home' => __DIR__ . '/../..' . '/activities/App/Home.php',
         'Auth\\Auth' => __DIR__ . '/../..' . '/activities/Auth/Auth.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Container' => __DIR__ . '/../..' . '/lib/Container.php',
         'PHPMailer\\PHPMailer\\Exception' => __DIR__ . '/../..' . '/lib/PHPMailer/PHPMailer/Exception.php',
         'PHPMailer\\PHPMailer\\OAuth' => __DIR__ . '/../..' . '/lib/PHPMailer/PHPMailer/OAuth.php',
         'PHPMailer\\PHPMailer\\PHPMailer' => __DIR__ . '/../..' . '/lib/PHPMailer/PHPMailer/PHPMailer.php',

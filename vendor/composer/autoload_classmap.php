@@ -18,6 +18,7 @@ return array(
     'App\\Home' => $baseDir . '/activities/App/Home.php',
     'Auth\\Auth' => $baseDir . '/activities/Auth/Auth.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'Container' => $baseDir . '/lib/Container.php',
     'PHPMailer\\PHPMailer\\Exception' => $baseDir . '/lib/PHPMailer/PHPMailer/Exception.php',
     'PHPMailer\\PHPMailer\\OAuth' => $baseDir . '/lib/PHPMailer/PHPMailer/OAuth.php',
     'PHPMailer\\PHPMailer\\PHPMailer' => $baseDir . '/lib/PHPMailer/PHPMailer/PHPMailer.php',

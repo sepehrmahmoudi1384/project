@@ -2,15 +2,12 @@
 
 namespace Admin;
 
-use database\Database;
-
 class Settings extends Admin
 {
     public function index()
     {
-        $db = new Database;
 
-        $settings = $db
+        $settings = $this->db
             ->select("SELECT * FROM settings LIMIT 1")
             ->fetch();
 
@@ -23,11 +20,10 @@ class Settings extends Admin
 
     public function edit()
     {
-        $db = new Database;
 
         $edit_mode = true;
 
-        $settings = $db
+        $settings = $this->db
             ->select("SELECT * FROM settings LIMIT 1")
             ->fetch();
 
@@ -40,7 +36,6 @@ class Settings extends Admin
 
     public function update(array $request)
     {
-        $db = new Database;
 
         if (!empty($request['logo']['tmp_name'])) {
             $request['logo'] = $this->saveImage(
@@ -62,14 +57,14 @@ class Settings extends Admin
             unset($request['icon']);
         }
 
-        $settings = $db
+        $settings = $this->db
             ->select("SELECT * FROM settings LIMIT 1")
             ->fetch();
 
         if ($settings) {
-            $db->update("settings", $settings['id'], array_keys($request), $request);
+            $this->db->update("settings", $settings['id'], array_keys($request), $request);
         } else {
-            $db->insert('settings', array_keys($request), $request);
+            $this->db->insert('settings', array_keys($request), $request);
         }
 
         $this->redirect('admin/settings');
