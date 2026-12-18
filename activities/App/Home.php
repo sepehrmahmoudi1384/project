@@ -55,9 +55,13 @@ class Home
             ->select("SELECT * FROM banners LIMIT 2")
             ->fetchAll();
 
+        $bodyBanner = null;
+        
         if(!empty($twoBanners[0])) 
             $bodyBanner = $twoBanners[0];
-
+        
+        $sidebarBanner = null;
+        
         if(!empty($twoBanners[1])) 
             $sidebarBanner = $twoBanners[1];
 
