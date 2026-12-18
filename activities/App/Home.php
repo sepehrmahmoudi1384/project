@@ -51,9 +51,15 @@ class Home
                 LIMIT 4"
             )->fetchAll();
 
-        [$bodyBanner, $sidebarBanner] = $db
+        $twoBanners = $db
             ->select("SELECT * FROM banners LIMIT 2")
             ->fetchAll();
+
+        if(!empty($twoBanners[0])) 
+            $bodyBanner = $twoBanners[0];
+
+        if(!empty($twoBanners[1])) 
+            $sidebarBanner = $twoBanners[1];
 
         $popularPosts = $db
             ->select(
