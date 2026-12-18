@@ -10,9 +10,7 @@ class Auth
 {
     use Redirect, Template;
 
-    public function __construct(private Database $db)
-    {
-    }
+    public function __construct(private Database $db) {}
 
     private function hash(string $password)
     {
@@ -119,6 +117,15 @@ class Auth
             if ($result) {
                 $request['verify_token'] = $randomToken;
                 $request['password'] = $this->hash($request['password']);
+
+                $usersCount = $this->db
+                    ->select("SELECT COUNT(*) FROM users")
+                    ->fetchColumn();
+
+                if($usersCount === 0){
+                    $request['permission'] = 'admin';
+                }
+
                 $this->db->insert('users', array_keys($request), $request);
                 $this->redirect('login');
             } else {
